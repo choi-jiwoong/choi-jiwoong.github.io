@@ -38,5 +38,10 @@
     "id": "agent-design",
     "title": "AI 에이전트 설계 — 원리부터 운영까지",
     "description": "CoT·ReAct와 구조 선택부터 승인, 도구 권한, 기억, 평가, 결정적 실행까지."
+  },
+  {
+    "id": "solo-game-studio",
+    "title": "AI와 만드는 1인 3D 게임 스튜디오",
+    "description": "책 수레 티켓으로 기획, 3D 자산 제작, 게임 구현, 작업 재개와 일일보고를 따라갑니다."
   }
 ]
