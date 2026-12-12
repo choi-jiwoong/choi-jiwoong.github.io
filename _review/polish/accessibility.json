@@ -1,0 +1,146 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "route": "search:AI",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "route": "search:AI",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 320,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 320,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 320,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 320,
+    "route": "search:AI",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "route": "search:AI",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "route": "search:AI",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "route": "/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "route": "/topics/cloud/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "route": "/posts/solo-game-studio-antigravity-cart/",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "route": "search:AI",
+    "violations": []
+  }
+]
