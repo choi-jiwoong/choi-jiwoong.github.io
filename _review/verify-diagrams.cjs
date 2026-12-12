@@ -1,3 +1,4 @@
+const baseURL = process.env.SEA4_BASE_URL || "http://localhost:4173";
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
@@ -8,7 +9,7 @@ const assert = require("node:assert/strict");
   });
   const p = await c.newPage({ viewport: { width: 390, height: 900 } });
   await p.goto(
-    "http://localhost:4173/posts/mf-vs-two-tower-recommendation-system/",
+    baseURL + "/posts/mf-vs-two-tower-recommendation-system/",
   );
   await p.waitForFunction(() => document.querySelector(".diagram-canvas svg"), {
     timeout: 20000,
@@ -27,7 +28,7 @@ const assert = require("node:assert/strict");
   await p.waitForTimeout(1000);
   assert((await p.locator(".diagram-canvas svg").count()) > 0);
   await p.goto(
-    "http://localhost:4173/posts/solo-game-studio-antigravity-cart/",
+    baseURL + "/posts/solo-game-studio-antigravity-cart/",
   );
   await p.locator("pre").first().focus();
   await p.keyboard.press("ArrowRight");

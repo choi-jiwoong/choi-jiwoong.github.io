@@ -65,3 +65,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:600px){.series-index{columns:1}}
 .post-content .code-block pre{font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .post-kicker{font-family:inherit;font-size:12px;line-height:1.6;justify-content:flex-start}.post-kicker span{color:var(--muted)}
+
+/* Restore the visual index while keeping the article and code reading styles. */
+.knowledge-section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+.section-heading h2 { font-size: 25px; font-weight: 700; }
+.brand { font-weight: 800; }
+.note-meta span { color: var(--accent); }
+.series-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.series-card { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.series-card:hover { border-color: var(--accent); }
+.series-count { display: block; margin-bottom: 16px; color: var(--accent); font-size: 12px; }
+.series-card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.5; }
+.series-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.post-header { border-top: 3px solid var(--accent); margin-top: 24px; }
+.post-header .tag { padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; font-size: 11px; }
+.post-series { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+@media (max-width: 600px) {
+  .knowledge-section { padding: 30px 0; }
+  .section-heading h2 { font-size: 22px; }
+  .series-cards { grid-template-columns: 1fr; gap: 10px; }
+  .series-card, .post-series { padding: 20px; }
+}

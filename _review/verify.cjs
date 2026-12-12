@@ -1,4 +1,5 @@
 // Run against the Jekyll build served at localhost:4173. See README.md.
+const baseURL = process.env.SEA4_BASE_URL || "http://localhost:4173";
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const output = process.env.SEA4_SCREENSHOTS || "/tmp/sea4-qa/screenshots";
@@ -24,7 +25,7 @@ require("node:fs").mkdirSync(output, { recursive: true });
       for (const [name, path] of Object.entries(routes)) {
         await p.addInitScript((t) => localStorage.setItem("theme", t), theme);
         await p.setViewportSize({ width, height: 1000 });
-        await p.goto("http://localhost:4173" + path);
+        await p.goto(baseURL + path);
         await p.waitForTimeout(200);
         assert(
           await p.evaluate(
@@ -60,7 +61,7 @@ require("node:fs").mkdirSync(output, { recursive: true });
           );
         }
       }
-  await p.goto("http://localhost:4173/");
+  await p.goto(baseURL + "/");
   await p.locator(".search-open").first().click();
   await p.locator(".search-input").fill("Terraform");
   await p.waitForTimeout(300);
@@ -68,7 +69,7 @@ require("node:fs").mkdirSync(output, { recursive: true });
   await p.keyboard.press("Escape");
   assert(await p.locator(".search-overlay").isHidden());
   await p.goto(
-    "http://localhost:4173/posts/solo-game-studio-antigravity-cart/",
+    baseURL + "/posts/solo-game-studio-antigravity-cart/",
   );
   const raw = "  first\tvalue\n\n" + "long_line ".repeat(100) + "\n";
   await p.evaluate((raw) => {
