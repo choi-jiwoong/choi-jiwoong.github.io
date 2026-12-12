@@ -15,7 +15,7 @@ require("node:fs").mkdirSync(output, { recursive: true });
     topic: "/topics/cloud/",
     series: "/series/",
     code: "/posts/solo-game-studio-antigravity-cart/",
-    prose: "/posts/solo-game-studio-resume-queue/",
+    prose: "/posts/closed-ai-open-weights-open-source/",
     diagram: "/posts/mf-vs-two-tower-recommendation-system/",
   };
   let count = 0;
@@ -37,6 +37,8 @@ require("node:fs").mkdirSync(output, { recursive: true });
           fullPage: name !== "diagram",
         });
         count++;
+        if (name === "prose")
+          assert.equal(await p.locator(".post-content pre").count(), 0);
         if (name === "code") {
           const pre = p.locator(".code-block pre").first();
           const source = await pre.textContent();

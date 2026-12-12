@@ -8,7 +8,7 @@ The existing Jekyll/kramdown/Rouge renderer remains responsible for syntax highl
 
 ## Content audit
 
-51 posts; 230 declared fences: 107 Mermaid, 45 text, 22 Python, 13 JSON, 13 bash, 12 JavaScript, 8 SQL, 4 YAML, 2 sh, and one each of properties, Java, GDScript and Markdown. No raw `<pre>`/`<code>` or Liquid highlight blocks were found in post sources; inline backticks are used throughout. Raw HTML compatibility is covered with a browser fixture. Text fences include conceptual examples, so no prose or original post Markdown was rewritten. Mermaid's previous `.trim()` was removed to retain the complete source, including the final newline.
+51 posts; 230 declared fences: 107 Mermaid, 45 text, 22 Python, 13 JSON, 13 bash, 12 JavaScript, 8 SQL, 4 YAML, 2 sh, and one each of properties, Java, GDScript and Markdown. No raw `<pre>`/`<code>` or Liquid highlight blocks were found in post sources; inline backticks are used throughout, and indented Markdown code also occurs (for example in the resumable-work article). Raw HTML compatibility is covered with a browser fixture. Text fences include conceptual examples, so no prose or original post Markdown was rewritten. Mermaid's previous `.trim()` was removed to retain the complete source, including the final newline.
 
 ## Validation
 
