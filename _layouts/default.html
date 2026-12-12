@@ -102,17 +102,18 @@
     <link rel="stylesheet" href="{{ '/assets/css/topics.css' | relative_url }}">
     <script>
       (function () {
-        var saved = localStorage.getItem('theme');
+        var saved;
+        try { saved = localStorage.getItem('theme'); } catch (_) {}
         var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = saved || preferred;
+        document.documentElement.dataset.theme = (saved === 'light' || saved === 'dark') ? saved : preferred;
       })();
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="{{ '/' | relative_url }}" aria-label="홈으로 이동">
-          <span class="brand-mark">&gt;_</span>
           <span>{{ site.title }}</span>
         </a>
         <nav class="site-nav" aria-label="주요 메뉴">
@@ -123,7 +124,7 @@
           <a href="https://github.com/choi-jiwoong" target="_blank" rel="noreferrer">GitHub</a>
           <button class="search-open" type="button" aria-label="포스트 검색" title="포스트 검색">
             <span aria-hidden="true">⌕</span>
-            <span>Search</span>
+            <span>검색</span>
             <kbd>⌘K</kbd>
           </button>
           <button class="theme-toggle" type="button" aria-label="테마 전환" title="테마 전환">
@@ -132,12 +133,12 @@
         </nav>
       </header>
 
-      <main>{{ content }}</main>
+      <main id="main-content">{{ content }}</main>
 
       <footer class="site-footer">
         <div>
           <strong>{{ site.title }}</strong>
-          <span>Built with Jekyll · Hosted on GitHub Pages · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+          <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
         </div>
         <span>© {{ 'now' | date: '%Y' }} Choi Jiwoong</span>
       </footer>
