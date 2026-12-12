@@ -14,7 +14,7 @@
   if (!blocks.length) return;
 
   const diagrams = blocks.map((code, index) => {
-    const source = code.textContent.trim();
+    const source = code.textContent;
     const wrapper = code.closest('div.highlighter-rouge') || code.closest('pre');
     const figure = document.createElement('figure');
     figure.className = 'post-diagram';
@@ -30,7 +30,10 @@
     const summary = document.createElement('summary');
     summary.textContent = '다이어그램 원문 보기';
     const pre = document.createElement('pre');
-    pre.textContent = source;
+    const sourceCode = document.createElement('code');
+    sourceCode.className = 'language-mermaid';
+    sourceCode.textContent = source;
+    pre.appendChild(sourceCode);
     details.append(summary, pre);
     const status = document.createElement('p');
     status.className = 'diagram-status';
