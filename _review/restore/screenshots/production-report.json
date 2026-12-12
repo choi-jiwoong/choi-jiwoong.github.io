@@ -1,0 +1,362 @@
+[
+  {
+    "name": "home",
+    "theme": "light",
+    "width": 1440,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "light",
+      "background": "rgb(250, 249, 246)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "32px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "post",
+    "theme": "light",
+    "width": 1440,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "light",
+      "background": "rgb(250, 249, 246)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "42px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "home",
+    "theme": "light",
+    "width": 390,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "light",
+      "background": "rgb(250, 249, 246)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "27px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "post",
+    "theme": "light",
+    "width": 390,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "light",
+      "background": "rgb(250, 249, 246)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "28px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "home",
+    "theme": "dark",
+    "width": 1440,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "dark",
+      "background": "rgb(25, 27, 29)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "32px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "post",
+    "theme": "dark",
+    "width": 1440,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "dark",
+      "background": "rgb(25, 27, 29)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "42px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "home",
+    "theme": "dark",
+    "width": 390,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "dark",
+      "background": "rgb(25, 27, 29)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "27px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  },
+  {
+    "name": "post",
+    "theme": "dark",
+    "width": 390,
+    "css": [
+      {
+        "url": "https://www.sea4.net/assets/css/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/search.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://www.sea4.net/assets/css/topics.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8"
+      }
+    ],
+    "errors": [],
+    "styles": {
+      "theme": "dark",
+      "background": "rgb(25, 27, 29)",
+      "font": "Inter, Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      "h1": "28px",
+      "sheets": [
+        {
+          "href": "https://www.sea4.net/assets/css/main.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/search.css",
+          "disabled": false
+        },
+        {
+          "href": "https://www.sea4.net/assets/css/topics.css",
+          "disabled": false
+        }
+      ],
+      "overflow": false,
+      "images": []
+    }
+  }
+]
