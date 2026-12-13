@@ -165,3 +165,21 @@ body.search-opened { overflow: hidden; }
   .search-body { padding: 14px; }
   .search-result h3 { font-size: 18px; }
 }
+
+/* Keep search controls available while long result lists scroll. */
+.search-panel { max-height: calc(100dvh - 112px); display: flex; flex-direction: column; }
+.search-head { flex-shrink: 0; }
+.search-body { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.search-input-wrap { min-width: 0; }
+.search-input { font: inherit; font-size: 16px; }
+.search-tag { min-height: 44px; }
+.search-close { flex-shrink: 0; width: 44px; height: 44px; }
+.search-result h3 { line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.search-result-meta { font-size: 11px; line-height: 1.7; }
+@media (max-width: 720px) {
+  .search-panel { min-height: 0; max-height: calc(100dvh - 24px); }
+}
+.search-body, .search-results, .search-result { min-width: 0; }
+.search-results { grid-template-columns: minmax(0, 1fr); }
+.search-result p, .search-result-meta { overflow-wrap: anywhere; }
+.search-open kbd { color: var(--text); }

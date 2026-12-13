@@ -12,6 +12,8 @@
   let posts = [];
   let activeTag = '';
   let loaded = false;
+  let returnFocus;
+  const shell = document.querySelector('.page-shell');
 
   function normalize(value) {
     return String(value || '').toLocaleLowerCase('ko-KR').trim();
@@ -64,9 +66,9 @@
       return a.localeCompare(b, 'ko-KR');
     });
 
-    tags.innerHTML = '<button class="search-tag is-active" type="button" data-tag="">전체</button>' +
+    tags.innerHTML = '<button class="search-tag is-active" type="button" aria-pressed="true" data-tag="">전체</button>' +
       sorted.map(function (tag) {
-        return '<button class="search-tag" type="button" data-tag="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
+        return '<button class="search-tag" type="button" aria-pressed="false" data-tag="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
       }).join('');
 
     tags.querySelectorAll('.search-tag').forEach(function (button) {
@@ -74,6 +76,7 @@
         activeTag = button.dataset.tag || '';
         tags.querySelectorAll('.search-tag').forEach(function (item) {
           item.classList.toggle('is-active', item === button);
+          item.setAttribute('aria-pressed', String(item === button));
         });
         renderResults();
       });
@@ -97,8 +100,7 @@
       matches.sort(function (a, b) { return b.score - a.score; });
     }
 
-    matches = matches.slice(0, 20);
-    count.textContent = matches.length + ' posts';
+    count.textContent = matches.length + '개의 글';
 
     if (!matches.length) {
       results.innerHTML = '<div class="search-empty"><strong>검색 결과가 없습니다.</strong><span>다른 키워드나 태그를 검색해보세요.</span></div>';
@@ -120,7 +122,10 @@
   }
 
   async function openSearch() {
+    returnFocus = document.activeElement;
     overlay.hidden = false;
+    if (shell) shell.inert = true;
+    input.focus();
     document.body.classList.add('search-opened');
     try {
       await loadPosts();
@@ -128,12 +133,14 @@
     } catch (error) {
       results.innerHTML = '<div class="search-empty"><strong>검색 데이터를 불러오지 못했습니다.</strong><span>잠시 후 다시 시도해주세요.</span></div>';
     }
-    window.setTimeout(function () { input.focus(); }, 20);
+
   }
 
   function closeSearch() {
     overlay.hidden = true;
     document.body.classList.remove('search-opened');
+    if (shell) shell.inert = false;
+    if (returnFocus && returnFocus.isConnected) returnFocus.focus();
   }
 
   openButtons.forEach(function (button) {
@@ -147,6 +154,12 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab' && !overlay.hidden) {
+      const focusable = Array.from(overlay.querySelectorAll('button, input, a[href]')).filter(el => !el.disabled);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
     const key = event.key.toLowerCase();
     if ((event.metaKey || event.ctrlKey) && key === 'k') {
       event.preventDefault();

@@ -36,6 +36,8 @@ layout: default
     {% endif %}
   </header>
 
+  <details class="post-toc" hidden><summary>이 글의 목차</summary><nav aria-label="이 글의 목차"><ol></ol></nav></details>
+
   <div class="post-content">
     {{ content }}
   </div>
@@ -48,6 +50,10 @@ layout: default
       <ol>{% for entry in related %}<li>{% if entry.url == page.url %}<span aria-current="page">{{ entry.title | escape }} · 현재 글</span>{% else %}<a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% endif %}</li>{% endfor %}</ol>
     </nav>
   {% endif %}
+  <nav class="post-pagination" aria-label="이전과 다음 글">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev"><span>← 이전 글</span><strong>{{ page.previous.title | escape }}</strong></a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next"><span>다음 글 →</span><strong>{{ page.next.title | escape }}</strong></a>{% endif %}
+  </nav>
   <footer class="post-end">
     <span>{{ site.author.name }}</span>
     <a href="{{ '/' | relative_url }}">다른 글 보기 →</a>
@@ -55,3 +61,5 @@ layout: default
 </article>
 <script src="{{ '/assets/js/diagrams.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/code.js' | relative_url }}" defer></script>
+
+<script src="{{ "/assets/js/reading.js" | relative_url }}" defer></script>
