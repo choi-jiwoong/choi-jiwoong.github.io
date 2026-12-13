@@ -1,0 +1,1089 @@
+{
+  "chromium": "160.0.8195.19",
+  "cases": [
+    {
+      "name": "home",
+      "route": "/",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-light.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [
+        {
+          "text": "JIWOONG / ENGINEERING NOTES",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 160,
+            "y": 187.765625,
+            "width": 240.4375,
+            "height": 14
+          }
+        },
+        {
+          "text": "하나의 질문에서,",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 160,
+            "y": 219.15625,
+            "width": 384.34375,
+            "height": 76
+          }
+        },
+        {
+          "text": "다음 이해로.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 160,
+            "y": 294.671875,
+            "width": 280.671875,
+            "height": 76
+          }
+        },
+        {
+          "text": "AI와 인프라, 데이터와 코드.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 160,
+            "y": 399.1875,
+            "width": 184.484375,
+            "height": 20
+          }
+        },
+        {
+          "text": "문제를 풀어가는 기록을 주제별로 연결합니다.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 160,
+            "y": 427.234375,
+            "width": 301.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "최근 글 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 160,
+            "y": 488.734375,
+            "width": 54.546875,
+            "height": 17
+          }
+        },
+        {
+          "text": "주제 둘러보기 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 234.546875,
+            "y": 488.734375,
+            "width": 90.875,
+            "height": 17
+          }
+        },
+        {
+          "text": "시리즈 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 345.421875,
+            "y": 488.734375,
+            "width": 51.03125,
+            "height": 17
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "article",
+      "route": "/posts/solo-game-studio-antigravity-cart/",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        }
+      ],
+      "boxes": [
+        {
+          "text": "AI",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 364,
+            "y": 259.390625,
+            "width": 11.296875,
+            "height": 15
+          }
+        },
+        {
+          "text": "게시",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 393.296875,
+            "y": 259.390625,
+            "width": 24.140625,
+            "height": 15
+          }
+        },
+        {
+          "text": "2026.12.07",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 417.4375,
+            "y": 259.390625,
+            "width": 62.375,
+            "height": 15
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 364,
+            "y": 298.578125,
+            "width": 681.984375,
+            "height": 50
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 364,
+            "y": 357.375,
+            "width": 325.84375,
+            "height": 50
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 364,
+            "y": 435.171875,
+            "width": 599.625,
+            "height": 20
+          }
+        },
+        {
+          "text": "#Antigravity",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 374,
+            "y": 481.765625,
+            "width": 79.21875,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Godot",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 483.21875,
+            "y": 481.765625,
+            "width": 39.609375,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Git",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 552.828125,
+            "y": 481.765625,
+            "width": 26.40625,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Game Development",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 609.234375,
+            "y": 481.765625,
+            "width": 112.21875,
+            "height": 13
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search",
+      "route": "/",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "hero-light.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        }
+      ],
+      "boxes": [],
+      "violations": []
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "theme": "light",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-light.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [
+        {
+          "text": "JIWOONG / ENGINEERING NOTES",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 14,
+            "y": 161.390625,
+            "width": 240.4375,
+            "height": 14
+          }
+        },
+        {
+          "text": "하나의 질문에서,",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 14,
+            "y": 192.78125,
+            "width": 228.6875,
+            "height": 45
+          }
+        },
+        {
+          "text": "다음 이해로.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 14,
+            "y": 237.609375,
+            "width": 167.125,
+            "height": 45
+          }
+        },
+        {
+          "text": "AI와 인프라, 데이터와 코드.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 14,
+            "y": 311.4375,
+            "width": 184.484375,
+            "height": 20
+          }
+        },
+        {
+          "text": "문제를 풀어가는 기록을 주제별로 연결합니다.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 14,
+            "y": 339.484375,
+            "width": 301.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "최근 글 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 14,
+            "y": 400.984375,
+            "width": 54.546875,
+            "height": 17
+          }
+        },
+        {
+          "text": "주제 둘러보기 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 88.546875,
+            "y": 400.984375,
+            "width": 90.875,
+            "height": 17
+          }
+        },
+        {
+          "text": "시리즈 ↓",
+          "color": "rgb(23, 79, 197)",
+          "rect": {
+            "x": 199.421875,
+            "y": 400.984375,
+            "width": 51.03125,
+            "height": 17
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "article",
+      "route": "/posts/solo-game-studio-antigravity-cart/",
+      "theme": "light",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        }
+      ],
+      "boxes": [
+        {
+          "text": "AI",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 30,
+            "y": 284.78125,
+            "width": 11.296875,
+            "height": 15
+          }
+        },
+        {
+          "text": "게시",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 59.296875,
+            "y": 284.78125,
+            "width": 24.140625,
+            "height": 15
+          }
+        },
+        {
+          "text": "2026.12.07",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 83.4375,
+            "y": 284.78125,
+            "width": 62.375,
+            "height": 15
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 30,
+            "y": 323.96875,
+            "width": 234.40625,
+            "height": 33
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 30,
+            "y": 365.96875,
+            "width": 314.984375,
+            "height": 33
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(23, 36, 59)",
+          "rect": {
+            "x": 30,
+            "y": 407.96875,
+            "width": 120.3125,
+            "height": 33
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 30,
+            "y": 468.96875,
+            "width": 322.859375,
+            "height": 20
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 30,
+            "y": 499.5625,
+            "width": 272.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "#Antigravity",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 40,
+            "y": 546.15625,
+            "width": 79.21875,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Godot",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 149.21875,
+            "y": 546.15625,
+            "width": 39.609375,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Git",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 218.828125,
+            "y": 546.15625,
+            "width": 26.40625,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Game Development",
+          "color": "rgb(80, 97, 123)",
+          "rect": {
+            "x": 40,
+            "y": 579.15625,
+            "width": 112.21875,
+            "height": 13
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search",
+      "route": "/",
+      "theme": "light",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-light.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-light.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [],
+      "violations": []
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-dark.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [
+        {
+          "text": "JIWOONG / ENGINEERING NOTES",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 160,
+            "y": 187.765625,
+            "width": 240.4375,
+            "height": 14
+          }
+        },
+        {
+          "text": "하나의 질문에서,",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 160,
+            "y": 219.15625,
+            "width": 384.34375,
+            "height": 76
+          }
+        },
+        {
+          "text": "다음 이해로.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 160,
+            "y": 294.671875,
+            "width": 280.671875,
+            "height": 76
+          }
+        },
+        {
+          "text": "AI와 인프라, 데이터와 코드.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 160,
+            "y": 399.1875,
+            "width": 184.484375,
+            "height": 20
+          }
+        },
+        {
+          "text": "문제를 풀어가는 기록을 주제별로 연결합니다.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 160,
+            "y": 427.234375,
+            "width": 301.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "최근 글 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 160,
+            "y": 488.734375,
+            "width": 54.546875,
+            "height": 17
+          }
+        },
+        {
+          "text": "주제 둘러보기 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 234.546875,
+            "y": 488.734375,
+            "width": 90.875,
+            "height": 17
+          }
+        },
+        {
+          "text": "시리즈 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 345.421875,
+            "y": 488.734375,
+            "width": 51.03125,
+            "height": 17
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "article",
+      "route": "/posts/solo-game-studio-antigravity-cart/",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        }
+      ],
+      "boxes": [
+        {
+          "text": "AI",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 364,
+            "y": 259.390625,
+            "width": 11.296875,
+            "height": 15
+          }
+        },
+        {
+          "text": "게시",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 393.296875,
+            "y": 259.390625,
+            "width": 24.140625,
+            "height": 15
+          }
+        },
+        {
+          "text": "2026.12.07",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 417.4375,
+            "y": 259.390625,
+            "width": 62.375,
+            "height": 15
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 364,
+            "y": 298.578125,
+            "width": 681.984375,
+            "height": 50
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 364,
+            "y": 357.375,
+            "width": 325.84375,
+            "height": 50
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 364,
+            "y": 435.171875,
+            "width": 599.625,
+            "height": 20
+          }
+        },
+        {
+          "text": "#Antigravity",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 374,
+            "y": 481.765625,
+            "width": 79.21875,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Godot",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 483.21875,
+            "y": 481.765625,
+            "width": 39.609375,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Git",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 552.828125,
+            "y": 481.765625,
+            "width": 26.40625,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Game Development",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 609.234375,
+            "y": 481.765625,
+            "width": 112.21875,
+            "height": 13
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search",
+      "route": "/",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-dark.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [],
+      "violations": []
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "theme": "dark",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-dark.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [
+        {
+          "text": "JIWOONG / ENGINEERING NOTES",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 14,
+            "y": 161.390625,
+            "width": 240.4375,
+            "height": 14
+          }
+        },
+        {
+          "text": "하나의 질문에서,",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 14,
+            "y": 192.78125,
+            "width": 228.6875,
+            "height": 45
+          }
+        },
+        {
+          "text": "다음 이해로.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 14,
+            "y": 237.609375,
+            "width": 167.125,
+            "height": 45
+          }
+        },
+        {
+          "text": "AI와 인프라, 데이터와 코드.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 14,
+            "y": 311.4375,
+            "width": 184.484375,
+            "height": 20
+          }
+        },
+        {
+          "text": "문제를 풀어가는 기록을 주제별로 연결합니다.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 14,
+            "y": 339.484375,
+            "width": 301.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "최근 글 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 14,
+            "y": 400.984375,
+            "width": 54.546875,
+            "height": 17
+          }
+        },
+        {
+          "text": "주제 둘러보기 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 88.546875,
+            "y": 400.984375,
+            "width": 90.875,
+            "height": 17
+          }
+        },
+        {
+          "text": "시리즈 ↓",
+          "color": "rgb(140, 183, 255)",
+          "rect": {
+            "x": 199.421875,
+            "y": 400.984375,
+            "width": 51.03125,
+            "height": 17
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "article",
+      "route": "/posts/solo-game-studio-antigravity-cart/",
+      "theme": "dark",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        }
+      ],
+      "boxes": [
+        {
+          "text": "AI",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 30,
+            "y": 284.78125,
+            "width": 11.296875,
+            "height": 15
+          }
+        },
+        {
+          "text": "게시",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 59.296875,
+            "y": 284.78125,
+            "width": 24.140625,
+            "height": 15
+          }
+        },
+        {
+          "text": "2026.12.07",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 83.4375,
+            "y": 284.78125,
+            "width": 62.375,
+            "height": 15
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 30,
+            "y": 323.96875,
+            "width": 234.40625,
+            "height": 33
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 30,
+            "y": 365.96875,
+            "width": 314.984375,
+            "height": 33
+          }
+        },
+        {
+          "text": "Antigravity로 책 수레 상호작용 구현하기 — 티켓에서 게임 씬까지",
+          "color": "rgb(237, 243, 255)",
+          "rect": {
+            "x": 30,
+            "y": 407.96875,
+            "width": 120.3125,
+            "height": 33
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 30,
+            "y": 468.96875,
+            "width": 322.859375,
+            "height": 20
+          }
+        },
+        {
+          "text": "승인된 GLB를 별도 Git 작업 트리에 넣고 Godot 4에서 접근·이탈에 따라 안내를 표시한다.",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 30,
+            "y": 499.5625,
+            "width": 272.421875,
+            "height": 20
+          }
+        },
+        {
+          "text": "#Antigravity",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 40,
+            "y": 546.15625,
+            "width": 79.21875,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Godot",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 149.21875,
+            "y": 546.15625,
+            "width": 39.609375,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Git",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 218.828125,
+            "y": 546.15625,
+            "width": 26.40625,
+            "height": 13
+          }
+        },
+        {
+          "text": "#Game Development",
+          "color": "rgb(166, 184, 212)",
+          "rect": {
+            "x": 40,
+            "y": 579.15625,
+            "width": 112.21875,
+            "height": 13
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "search",
+      "route": "/",
+      "theme": "dark",
+      "width": 390,
+      "height": 1000,
+      "overflow": false,
+      "errors": [],
+      "assets": [
+        {
+          "name": "module-play.css",
+          "bodyBytes": 2612,
+          "transferBytes": 2912
+        },
+        {
+          "name": "pattern-dark.svg",
+          "bodyBytes": 191,
+          "transferBytes": 491
+        },
+        {
+          "name": "hero-dark.svg",
+          "bodyBytes": 815,
+          "transferBytes": 1115
+        }
+      ],
+      "boxes": [],
+      "violations": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "assets/css/module-play.css",
+    "bytes": 2612,
+    "sha256": "44045e024524dac1f3cc2397b664cacd3321f506bc320c29156bbf75f695f457"
+  },
+  {
+    "path": "assets/images/module-play/hero-dark.svg",
+    "bytes": 815,
+    "sha256": "796a6d6b9d826b6ea0aa771e8ba4343ee45f1404fabf1635173628b5a9040a15"
+  },
+  {
+    "path": "assets/images/module-play/hero-light.svg",
+    "bytes": 815,
+    "sha256": "3d80522b6cd1db553edcc65146b76ba8462b9144383661cd96bfda09a0a324a5"
+  },
+  {
+    "path": "assets/images/module-play/pattern-dark.svg",
+    "bytes": 191,
+    "sha256": "f4445f0c8bb1cd6dfc266e7f348e61e99409ffe63c780f6f0f93f7a5c949cb7c"
+  },
+  {
+    "path": "assets/images/module-play/pattern-light.svg",
+    "bytes": 191,
+    "sha256": "11a525bb2df8b7f7638f3e25e5a048262491c044b4de2c03bd874bb3ee173fed"
+  }
+]
