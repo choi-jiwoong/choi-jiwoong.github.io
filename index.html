@@ -4,8 +4,8 @@ title: Home
 description: AI, 클라우드, 보안, 데이터와 개발을 주제별로 연결해 읽는 개발 기록.
 ---
 <section class="knowledge-hero">
-  <div><p class="eyebrow">JIWOONG / ENGINEERING NOTES</p><h1>하나의 질문에서,<br><span>다음 이해로.</span></h1><p class="intro">AI와 인프라, 데이터와 코드.<br>문제를 풀어가는 기록을 주제별로 연결합니다.</p><nav class="home-jumps" aria-label="홈 섹션"><a href="#posts">최근 글 ↓</a><a href="#topics">주제 둘러보기 ↓</a><a href="#series">시리즈 ↓</a></nav></div>
-  <aside class="index-summary"><span class="index-label">EXPLORE THE INDEX</span><strong>{{ site.posts.size }}<small>개의 기록</small></strong><p>5개의 주제, 이어지는 생각들.</p><a href="{{ '/archive/' | relative_url }}">전체 글 둘러보기 ↗</a></aside>
+  <div><p class="eyebrow">SEA4 / ENGINEERING NOTES</p><h1>하나의 질문에서,<br><span>다음 이해로.</span></h1><p class="intro">AI와 인프라, 데이터와 코드.<br>문제를 풀어가는 기록을 주제별로 연결합니다.</p><nav class="home-jumps" aria-label="홈 섹션"><a href="#posts">최근 글 보기 ↓</a><a href="#topics">주제 둘러보기 ↓</a><a href="#series">시리즈 ↓</a></nav></div>
+  <div class="studio-scene" aria-hidden="true"></div>
 </section>
 <section class="knowledge-section" id="topics">
   <div class="section-heading"><div><p class="eyebrow">01 / TOPICS</p><h2>어떤 주제가 궁금한가요?</h2></div><span class="section-caption">관심 있는 분야부터 시작하세요.</span></div>
@@ -13,6 +13,7 @@ description: AI, 클라우드, 보안, 데이터와 개발을 주제별로 연�
   {% for topic in site.data.topics %}{% assign entries = site.posts | where: 'topic', topic.id %}
     <a class="topic-card topic-{{ topic.id }}" href="{{ '/topics/' | append: topic.id | append: '/' | relative_url }}">
       <div class="topic-top"><span>{{ topic.number }}</span><span>{{ entries.size }}편 ↗</span></div>
+      <div class="studio-icon" aria-hidden="true"></div>
       <p class="topic-label">{{ topic.label }}</p><h3>{{ topic.title }}</h3><p>{{ topic.description }}</p>
     </a>
   {% endfor %}
