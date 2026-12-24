@@ -15,3 +15,7 @@ permalink: /llms.txt
 ## 공개 글
 {% for post in site.posts %}
 - [{{ post.title | strip_newlines }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}{% if post.description %} · {{ post.description | strip_html | strip_newlines }}{% endif %}{% endfor %}
+
+## Translations / 翻訳
+{% for entry in site.pages %}{% if entry.original_url %}
+- [{{ entry.locale }} · {{ entry.title }}]({{ entry.url | absolute_url }}){% endif %}{% endfor %}

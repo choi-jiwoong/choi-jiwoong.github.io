@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="post-page">
+<a class="back-link" href="/{{ page.locale }}/">← {% if page.locale == 'ja' %}記事一覧{% else %}All translations{% endif %}</a>
+<header class="post-header"><p class="eyebrow">{{ page.series | escape }} / {{ page.series_order }} · {{ page.date | date: '%Y-%m-%d' }}</p>
+<h1>{{ page.title | escape }}</h1><p class="post-description">{{ page.description | escape }}</p></header>
+<div class="post-content">{{ content }}</div>
+<nav class="editions">
+{% assign related = site.pages | where: 'locale', page.locale | where: 'series', page.series | sort: 'series_order' %}
+{% for entry in related %}{% unless entry.url == page.url %}<a href="{{ entry.url }}">{{ entry.series_order }} · {{ entry.title | escape }}</a>{% endunless %}{% endfor %}
+</nav></article>

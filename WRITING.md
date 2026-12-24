@@ -14,3 +14,7 @@
 
 예정된 사내 AI 6편은 `topic: ai`, `series: internal-ai`, `series_order: 1`부터 `6`을 지정한다.
 기존 글의 본문과 URL을 변경하지 않고 주제별 탐색을 추가한다.
+
+
+## 번역
+새 글은 한국어 원문과 영어·일본어 번역을 함께 작성한다. en/posts/<slug>.md 및 ja/posts/<slug>.md에 layout: edition, locale: en 또는 ja, lang: en-US 또는 ja-JP, original_url: /posts/<slug>/, permalink: /en/posts/<slug>/ 또는 /ja/posts/<slug>/를 지정한다. 원문의 date, topic, series, series_order를 유지하고 제목·설명·본문과 참고자료 표시를 번역한다. 명령어와 경로는 보존하고 번역본이 있는 내부 링크만 해당 언어로 바꾼다. 원문과 각 번역의 canonical, hreflang, 목록과 공개 주소를 확인한다.

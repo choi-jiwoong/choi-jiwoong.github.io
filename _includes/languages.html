@@ -1,0 +1,10 @@
+<details class="languages">
+  <summary aria-label="Language / 언어 / 言語">🌐 {{ locale | upcase }} ▾</summary>
+  <div>
+    <a lang="ko" data-choice="ko" href="{{ original | relative_url }}">한국어</a>
+    {% for code in codes %}
+      {% assign version = siblings | where: 'locale', code | first %}
+      <a data-choice="{{ code }}" lang="{{ code }}" href="{% if version %}{{ version.url | relative_url }}{% else %}/{{ code }}/{% endif %}">{% if code == 'ja' %}日本語{% else %}English{% endif %}{% unless version %} · 홈{% endunless %}</a>
+    {% endfor %}
+  </div>
+</details>

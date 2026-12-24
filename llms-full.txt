@@ -17,3 +17,11 @@ permalink: /llms-full.txt
 
 {% capture source %}{% include_relative {{ post.path }} %}{% endcapture %}{% assign parts = source | split: '---' %}{% assign header = parts[1] | prepend: '---' | append: '---' %}{{ source | remove_first: header | strip | replace: '](/', root_link }}
 {% endfor %}
+
+{% for entry in site.pages %}{% if entry.layout == 'edition' %}
+# {{ entry.title }}
+
+[{{ entry.locale }}]({{ entry.url | absolute_url }})
+
+{% capture raw_article %}{% include_relative {{ entry.path }} %}{% endcapture %}{% assign meta = raw_article | split: '---' %}{% assign front = meta[1] | prepend: '---' | append: '---' %}{{ raw_article | remove_first: front | strip | replace: '](/', root_link }}
+{% endif %}{% endfor %}

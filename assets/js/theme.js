@@ -10,8 +10,9 @@
     root.dataset.theme = theme;
     const dark = theme === 'dark';
     button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', '다크 모드');
-    button.title = dark ? '밝은 테마로 전환' : '어두운 테마로 전환';
+    const code = root.lang.split('-')[0];
+    button.setAttribute('aria-label', ({ja:'ダークモード',en:'Dark mode'})[code] || '다크 모드');
+    button.title = code === 'ja' ? 'テーマの切り替え' : code === 'en' ? 'Toggle theme' : dark ? '밝은 테마로 전환' : '어두운 테마로 전환';
     button.querySelector('.theme-icon').textContent = dark ? '☾' : '☀';
   }
   apply(root.dataset.theme);

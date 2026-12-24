@@ -1,0 +1,17 @@
+.site-header .site-nav{flex-wrap:wrap}
+.languages{position:relative;font-size:14px;line-height:1.6}
+.languages summary{cursor:pointer;list-style:none;white-space:nowrap;padding:5px}
+.languages summary::-webkit-details-marker{display:none}
+.languages>div{position:absolute;right:0;top:100%;z-index:50;background:Canvas;color:CanvasText;padding:6px;border:1px solid #8887;border-radius:12px;box-shadow:0 8px 28px #0002}
+.site-nav .languages a{display:block;white-space:nowrap;padding:8px 14px;color:inherit}
+.languages a:hover{background:#8882;border-radius:7px}
+#language-tip{text-align:center;padding:12px;background:#8094ae19;border-radius:12px}
+#language-tip button{margin-left:18px;background:none;color:inherit;border:0;cursor:pointer}
+.editions{display:grid;gap:18px;margin:2rem 0}
+.editions a{display:block;padding:20px;border:1px solid #8885;border-radius:16px;color:inherit;text-decoration:none}
+.editions a:hover{border-color:currentColor}
+.editions h2{margin:.5em 0;font-size:1.3rem;line-height:1.4}
+.editions p{margin:0;line-height:1.7}
+html[lang^=ja] .post-content{word-break:normal;line-height:1.95}
+html[data-theme=dark] .languages{color-scheme:dark}
+html[data-theme=light] .languages{color-scheme:light}
