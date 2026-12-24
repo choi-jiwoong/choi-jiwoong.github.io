@@ -22,41 +22,41 @@ What happens when I improve the headline after sharing the link? On this blog I 
 
 Sign in to GitHub and create a public repository named `username.github.io`, replacing username with your GitHub handle. Initialize it with a README and check the default branch. I use main here. If you already have a site there, preserve your existing configuration and home page.
 
-Use **Add file → Create new file** and **Commit changes** for each of the following files. The sample keeps the original Korean labels. Start with `_config.yml` at the root.
+Use **Add file → Create new file** and **Commit changes** for each of the following files. Start with `_config.yml` at the root.
 
 ~~~yaml
-title: 도서관 개발 노트
+title: Library Dev Notes
 timezone: Asia/Seoul
 permalink: /posts/:title/
 ~~~
 
-Next, enter the entire path `_posts/2026-12-16-book-cart.md`. Adjust the date in both places. The example asks the tester to start away from the cart, approach until the prompt appears, then walk to the end of the shelves. The prompt should disappear.
+Next, enter the entire path `_posts/2026-12-16-book-cart.md`. Adjust the date in both places.
 
 ~~~markdown
 ---
-title: "책 수레 안내가 사라지지 않는다"
+title: "The book cart prompt stays visible"
 date: 2026-12-16 09:00:00 +0900
 ---
 
-## 재현 순서
+## Steps to reproduce
 
-1. 수레에서 떨어진 곳에서 시작한다.
-2. 수레에 다가가 안내가 나타나는지 본다.
-3. 서가 끝까지 걸어간다.
+1. Start away from the cart.
+2. Approach the cart and check that the prompt appears.
+3. Walk to the end of the shelves.
 
-기대 결과는 수레에서 멀어지면 안내가 사라지는 것이다.
+The prompt should disappear as you move away from the cart.
 ~~~
 
 Create `index.md` at the root. I wrote the link by hand to make the destination visible.
 
 ~~~markdown
 ---
-title: 도서관 개발 노트
+title: Library Dev Notes
 ---
 
-# 도서관 개발 노트
+# Library Dev Notes
 
-- [책 수레의 안내 표시를 확인하는 방법](/posts/book-cart/)
+- [How to check the book cart prompt](/posts/book-cart/)
 ~~~
 
 This link label needs manual maintenance. To list future posts automatically, iterate over `site.posts` and output each post’s `post.title` and `post.url`. See the recent posts in [my home page source](https://github.com/choi-jiwoong/choi-jiwoong.github.io/blob/main/index.html).

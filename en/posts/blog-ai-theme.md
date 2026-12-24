@@ -14,7 +14,7 @@ categories: [AI, Development]
 tags: [WebP, CSS, Jekyll, Dark Mode]
 ---
 
-Try the switch at the top of [the Korean home page](/#topics). The robot reading beside the cart now studies a server in a dark lab. The cloud and lock below change lighting too. The recent posts button stays put.
+Open [the Korean home page](/#topics), scroll to the top and try the theme switch. The robot reading beside the cart now studies a server in a dark lab. The cloud and lock below change lighting too. The recent posts button stays put.
 
 The first AI mockup baked the robot, headline, menu and buttons into one image. On a 390-pixel screen the letters would shrink with the robot. Every new headline would require a new image. My first edit was to remove the lettering.
 

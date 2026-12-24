@@ -22,41 +22,41 @@ tags: [GitHub Pages, Jekyll, Markdown, Blogging]
 
 GitHub にログインし、`username.github.io` の username を自分のユーザー名に置き換えて公開リポジトリを作る。README を追加し、既定のブランチを確認する。ここでは main を使う。すでに運営中なら設定やトップページを上書きしないようにしよう。
 
-**Add file → Create new file** から次の三つのファイルを一つずつ作り、**Commit changes** で保存する。例の表示文は韓国語原文のままにした。まずルートの `_config.yml`。
+**Add file → Create new file** から次の三つのファイルを一つずつ作り、**Commit changes** で保存する。まずルートの `_config.yml`。
 
 ~~~yaml
-title: 도서관 개발 노트
+title: 図書館の開発ノート
 timezone: Asia/Seoul
 permalink: /posts/:title/
 ~~~
 
-次にファイル名の欄に `_posts/2026-12-16-book-cart.md` と入力する。ファイル名と本文の日付を執筆日に合わせる。カートから離れた位置で始め、近づいて案内を表示させ、書架の端まで歩く。離れたら案内が消えるのが期待する動作だ。
+次にファイル名の欄に `_posts/2026-12-16-book-cart.md` と入力する。ファイル名と本文の日付を執筆日に合わせる。
 
 ~~~markdown
 ---
-title: "책 수레 안내가 사라지지 않는다"
+title: "ブックカートの案内が消えない"
 date: 2026-12-16 09:00:00 +0900
 ---
 
-## 재현 순서
+## 再現手順
 
-1. 수레에서 떨어진 곳에서 시작한다.
-2. 수레에 다가가 안내가 나타나는지 본다.
-3. 서가 끝까지 걸어간다.
+1. カートから離れた位置で始める。
+2. カートに近づき、案内が表示されるか確認する。
+3. 書架の端まで歩く。
 
-기대 결과는 수레에서 멀어지면 안내가 사라지는 것이다.
+カートから離れると案内が消えるのが期待する動作だ。
 ~~~
 
 最後にルートに `index.md` を置く。行き先が分かるようリンクを直接書いた。
 
 ~~~markdown
 ---
-title: 도서관 개발 노트
+title: 図書館の開発ノート
 ---
 
-# 도서관 개발 노트
+# 図書館の開発ノート
 
-- [책 수레의 안내 표시를 확인하는 방법](/posts/book-cart/)
+- [ブックカートの案内表示を確認する方法](/posts/book-cart/)
 ~~~
 
 この例ではリンクの文言は手動で直す。二本目から自動で表示するには `site.posts` を順に読み、`post.title` と `post.url` を出力する。[このブログのソース](https://github.com/choi-jiwoong/choi-jiwoong.github.io/blob/main/index.html)の新着記事欄が参考になる。

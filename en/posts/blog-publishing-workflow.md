@@ -53,11 +53,11 @@ series_order: 3
 
 The topic selects a listing. The other fields identify the series and reading order. Register a new series once in `_data/series.json` and reuse its ID.
 
-If a connection drops after commit but before deployment verification, a retry could create two copies of part three. Look on the latest main branch first.
+If a connection drops after commit but before deployment verification, a retry could create two copies of part three. Check the English files on the latest main branch first. Repeat with `_posts` for the Korean original.
 
 ~~~bash
 git fetch origin main
-git grep -l '^series: ai-tech-blog$' origin/main -- _posts |
+git grep -l '^series: ai-tech-blog$' origin/main -- en/posts |
 while IFS= read -r path; do
   git show "$path" | grep -qx 'series_order: 3' && echo "$path"
 done
@@ -80,16 +80,17 @@ The displayed date can differ from the commit time. I adjusted the dates of the 
 
 ## Check what readers see
 
-These commands check the Korean article after deployment. The Korean phrase means “test cube GLB.”
+After deployment, check the English article and the [English index](/en/). Assemble the sentence in two pieces so the search command cannot match its own example.
 
 ~~~bash
 base=https://www.sea4.net
-path=/posts/blog-publishing-workflow/
-curl -fsSL "$base$path" | grep -F '시험용 큐브 GLB'
-curl -fsSL "$base/series/" | grep -F "href=\"$path\""
+post_path=/en/posts/blog-publishing-workflow/
+phrase='The test cube GLB'
+curl -fsSL "$base$post_path" | grep -F "$phrase recorded 12 triangles."
+curl -fsSL "$base/en/" | grep -F "href=\"$post_path\""
 ~~~
 
-The first match locates our example. The second locates the link from the series. Even if both succeed, someone must compare the claim about the cube with the original log. A script can verify that a sentence arrived.
+The first match locates our example. The second locates the link from the English index. Even if both succeed, someone must compare the claim about the cube with the original log. A script can verify that a sentence arrived.
 
 Next we’ll arrange the question and evidence so an AI reader is less likely to confuse approval with gameplay verification.
 

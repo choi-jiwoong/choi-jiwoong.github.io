@@ -53,11 +53,11 @@ series_order: 3
 
 topic が分類を、残りの二項目が連載と読む順を決める。連載名と説明を一度だけ `_data/series.json` に登録し、同じ ID を使う。
 
-コミット後、公開確認の途中で通信が切れたとする。再実行でファイル作成から始めると第3回が重複しかねない。まず最新の main を調べる。
+コミット後、公開確認の途中で通信が切れたとする。再実行でファイル作成から始めると第3回が重複しかねない。まず最新の main で日本語版を探す。原文を調べるときは ja/posts を `_posts` に替える。
 
 ~~~bash
 git fetch origin main
-git grep -l '^series: ai-tech-blog$' origin/main -- _posts |
+git grep -l '^series: ai-tech-blog$' origin/main -- ja/posts |
 while IFS= read -r path; do
   git show "$path" | grep -qx 'series_order: 3' && echo "$path"
 done
@@ -80,16 +80,17 @@ done
 
 ## 読者に届いた一文を確認する
 
-公開後に韓国語の原文を調べる例だ。検索語は「試験用の立方体の GLB」を意味する。
+公開後、日本語の記事と[日本語の一覧](/ja/)を確認する。検索文を二つに分けて組み立てると、このコマンド自体が検索に一致するのを防げる。
 
 ~~~bash
 base=https://www.sea4.net
-path=/posts/blog-publishing-workflow/
-curl -fsSL "$base$path" | grep -F '시험용 큐브 GLB'
-curl -fsSL "$base/series/" | grep -F "href=\"$path\""
+post_path=/ja/posts/blog-publishing-workflow/
+phrase='試験用の立方体の GLB'
+curl -fsSL "$base$post_path" | grep -F "$phrase で三角形が12個記録された。"
+curl -fsSL "$base/ja/" | grep -F "href=\"$post_path\""
 ~~~
 
-一つ目は本文の事例、二つ目は一覧から記事へのリンクを探す。両方が見つかっても、立方体で検証できた範囲は人が元の記録と照らし合わせる必要がある。自動化しやすいのは一文が届いたかどうかの確認だ。
+一つ目は本文の事例、二つ目は日本語の一覧から記事へのリンクを探す。両方が見つかっても、立方体で検証できた範囲は人が元の記録と照らし合わせる必要がある。自動化しやすいのは一文が届いたかどうかの確認だ。
 
 次回は AI が承認完了とゲームの検証完了を混同しにくいように、質問と根拠を配置してみる。
 
