@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+## 블로그 안내
+
+- [전체 글 본문]({{ '/llms-full.txt' | absolute_url }}): 공개 게시글 {{ site.posts.size }}편을 최신순으로 모은 Markdown 문서
+- [시리즈]({{ '/series/' | absolute_url }}): 연재별 읽는 순서
+- [소개]({{ '/about/' | absolute_url }}): 작성자 소개
+
+## 공개 글
+{% for post in site.posts %}
+- [{{ post.title | strip_newlines }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}{% if post.description %} · {{ post.description | strip_html | strip_newlines }}{% endif %}{% endfor %}

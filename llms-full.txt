@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /llms-full.txt
+---
+# {{ site.title }} — 공개 글 전체
+
+> {{ site.description }}
+
+[목차]({{ '/llms.txt' | absolute_url }}) · {{ site.posts.size }}편
+{% assign root_link = site.url | append: '/' | prepend: '](' %}
+{% for post in site.posts %}
+---
+
+# {{ post.title }}
+
+[원문]({{ post.url | absolute_url }}) · {{ post.date | date: '%Y-%m-%d' }} · {{ site.author.name }}
+
+{% capture source %}{% include_relative {{ post.path }} %}{% endcapture %}{% assign parts = source | split: '---' %}{% assign header = parts[1] | prepend: '---' | append: '---' %}{{ source | remove_first: header | strip | replace: '](/', root_link }}
+{% endfor %}
