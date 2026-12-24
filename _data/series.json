@@ -43,5 +43,10 @@
     "id": "solo-game-studio",
     "title": "AI와 만드는 1인 3D 게임 스튜디오",
     "description": "책 수레 티켓으로 기획, 3D 자산 제작, 게임 구현, 작업 재개와 일일보고를 따라갑니다."
+  },
+  {
+    "id": "ai-tech-blog",
+    "title": "AI 시대의 기술 블로그 운영과 수익화",
+    "description": "GitHub Pages에 첫 글을 올리고 AI 이미지, 발행 자동화, 검색, 방문 분석과 광고, 뮤즈 카드뉴스까지 연결합니다."
   }
 ]
