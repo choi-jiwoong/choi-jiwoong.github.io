@@ -52,7 +52,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .code-toolbar button{margin-left:auto;background:transparent;color:#e9edf1;border:1px solid #66747e;border-radius:4px;padding:5px 12px;cursor:pointer;flex-shrink:0}
 .copy-status{font-size:12px}.code-block pre:focus-visible{outline:2px solid #a7c7da;outline-offset:-3px}
 .code-toolbar button:focus-visible{outline:2px solid #a7c7da;outline-offset:2px}
-.post-content .highlight{background:transparent}.highlight .c,.highlight .c1,.highlight .cm,.highlight .cp,.highlight .cs{color:#a4b0ba}
+/* Rouge marks both the wrapper and pre as highlight. Keep standalone
+   blocks opaque even when the optional copy toolbar is absent. */
+.post-content pre.highlight{background:var(--code)}
+.post-content .code-block pre.highlight{background:transparent}
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .cp,.highlight .cs{color:#a4b0ba}
 .highlight .k,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt,.highlight .o,.highlight .ow{color:#d2b4f2}
 .highlight .s,.highlight .s1,.highlight .s2,.highlight .sb,.highlight .sc,.highlight .sd,.highlight .sh,.highlight .sx,.highlight .sr,.highlight .ss{color:#b4d8a4}
 .highlight .na,.highlight .nb,.highlight .nc,.highlight .nf,.highlight .nt{color:#9ccbea}
