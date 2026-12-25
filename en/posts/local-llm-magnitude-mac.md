@@ -106,7 +106,32 @@ Here is a proposed exercise with the book cart. Start two tasks from the same co
 
 Why start the second test at 1? If the prompt starts hidden, even the buggy function returns False at 2. You must first make it visible and then move to exactly 2 to catch the error. Check that the tests fail against the original, apply the same tests to the fix and check that they pass. Review the combined changes before merging.
 
-Worktrees separate files. Two local models still share the Mac’s memory, and remote agents remain subject to provider quotas. This exercise does not establish direct compatibility between Orca and any particular inference engine.
+Worktrees separate files. Two local models still share the Mac’s memory, and remote agents remain subject to provider quotas.
+
+## Writing tests in Orca with a model downloaded in Magnitude
+
+Try moving just `cart-test` to a local model. **Orca opens the worktree. OpenCode runs inside it and sends inference requests to Magnitude.** This leaves the existing Codex connection alone. The steps combine official instructions. I have not tested the integration end to end.
+
+1. Install OpenCode on the same Mac and download a compatible model in Magnitude. Do not assume the earlier Ollama download will appear here.
+2. In the Magnitude app, choose **Connections → OpenCode → Connect**. Select the downloaded model on the card and copy the command shown. Launch options vary by OpenCode version.
+3. In Orca, open the terminal for `cart-test`. Check the directory with `pwd`, then run the copied command. Keep Magnitude running.
+4. In OpenCode’s model picker, verify both the Magnitude provider and the selected model. Ask “Without editing files, explain what the original function returns for distances 1 → 2.” Check the answer separately from the model selection, then request tests.
+
+### What if the cloud quota runs out?
+
+One possible split is to use cloud Codex for `cart-fix`, Claude Code for review and local OpenCode for tests. Optionally connect Hermes to Magnitude separately to draft a daily report. On a 24 GB Mac, I would start with one local task at a time.
+
+Independent local work can continue during a cloud limit. The interrupted session will not transfer automatically. Record the last commit, pending edits, failing tests and next action. Share any required changes explicitly because another worktree cannot see unsaved or uncommitted edits.
+
+### Using Codex with a local model instead
+
+Choose **Connections → Codex → Connect**, select a model and run the command in Orca’s terminal. Replace `MODEL_ID` with the exact ID from the card, rather than the display name.
+
+~~~bash
+codex -c model_provider=magnitude --model magnitude-local/MODEL_ID
+~~~
+
+Connecting changes the Codex gateway and model catalog. Hosted requests also pass through Magnitude to the provider, so quotas still apply. Disconnect in Magnitude and restart Codex to resume independent use.
 
 ## References
 
@@ -123,3 +148,6 @@ Worktrees separate files. Two local models still share the Mac’s memory, and r
 - [Orca · What is Orca?](https://orca.dev/docs)
 - [Stably · Orca](https://github.com/stablyai/orca)
 - [Git · git-worktree](https://git-scm.com/docs/git-worktree)
+- [Magnitude · OpenCode](https://docs.magnitude.dev/integrations/opencode)
+- [Magnitude · Codex](https://docs.magnitude.dev/integrations/codex)
+- [Magnitude · Hermes](https://docs.magnitude.dev/integrations/hermes)

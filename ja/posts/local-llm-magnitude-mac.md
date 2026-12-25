@@ -106,7 +106,32 @@ Magnitude のエンジンは Apache-2.0 で公開されている。重みには�
 
 二つ目のテストを 2 から始めない理由は何だろう。初めから非表示なら元の関数も距離 2 で False を返す。一度表示してからちょうど 2 に戻るとバグが分かる。元のコードでテストが失敗し、修正後に同じテストが通ることを確認する。両方の変更をまとめてレビューしてからマージを決める。
 
-ワークツリーで分かれるのは作業ファイルだ。同じ Mac で二つのローカルモデルを使えばメモリを共有する。リモートモデルには提供元の利用上限がある。この例では Orca と個別の推論エンジンとの直接接続は検証していない。
+ワークツリーで分かれるのは作業ファイルだ。同じ Mac で二つのローカルモデルを使えばメモリを共有する。リモートモデルには提供元の利用上限がある。
+
+## Orca から Magnitude のモデルでテストを書く
+
+まず `cart-test` だけをローカルモデルに任せてみよう。**Orca で作業フォルダを開き、そこで起動した OpenCode が Magnitude に推論を依頼する。** 既存の Codex の接続を維持できる。以下は公式資料を組み合わせた設定例で、この構成での接続試験は行っていない。
+
+1. 同じ Mac に OpenCode をインストールし、Magnitude で対応モデルを一つダウンロードする。先ほど Ollama で取得したモデルが自動的に表示されるとは限らない。
+2. Magnitude アプリで **Connections → OpenCode → Connect** を選ぶ。カードでモデルを選択し、表示されたコマンドをコピーする。起動オプションは OpenCode のバージョンによって異なる。
+3. Orca で `cart-test` のターミナルを開き、`pwd` で作業場所を確認してからコマンドを実行する。Magnitude は起動したままにする。
+4. OpenCode のモデル選択画面で、提供元が Magnitude であることとモデル名を確認する。「ファイルを変更せず、距離が 1 → 2 と変わるときの元の関数の戻り値を説明して」と依頼する。回答とモデルの選択をそれぞれ確認してからテスト作成を頼む。
+
+### クラウドの利用上限に達したら
+
+例えばクラウドの Codex が `cart-fix` を実装し、Claude Code がレビューする。ローカルの OpenCode がテストを書き、必要なら Hermes も別途 Magnitude につないで日報の下書きを任せる。24GB の Mac ではローカルの作業を一つずつ始めたい。
+
+独立したローカルの作業は続けられる。中断したセッションが自動で移るわけではない。最後のコミット、未コミットの変更、失敗したテスト、次の作業を記録しておこう。別のワークツリーからは未保存や未コミットの変更が見えないので、必要な差分を先に渡す。
+
+### Codex でローカルモデルを使う場合
+
+別の方法として **Connections → Codex → Connect** からモデルを選び、Orca のターミナルで次の形式で起動する。`MODEL_ID` は接続カードにある正確な ID に置き換える。表示名とは異なる。
+
+~~~bash
+codex -c model_provider=magnitude --model magnitude-local/MODEL_ID
+~~~
+
+接続すると Codex のゲートウェイとモデル一覧が変わる。クラウドモデルへのリクエストも Magnitude 経由で提供元に届くため、利用上限は引き続き適用される。元に戻すには Magnitude で接続を解除して Codex を再起動する。
 
 ## 参考資料
 
@@ -123,3 +148,6 @@ Magnitude のエンジンは Apache-2.0 で公開されている。重みには�
 - [Orca · What is Orca?](https://orca.dev/docs)
 - [Stably · Orca](https://github.com/stablyai/orca)
 - [Git · git-worktree](https://git-scm.com/docs/git-worktree)
+- [Magnitude · OpenCode](https://docs.magnitude.dev/integrations/opencode)
+- [Magnitude · Codex](https://docs.magnitude.dev/integrations/codex)
+- [Magnitude · Hermes](https://docs.magnitude.dev/integrations/hermes)

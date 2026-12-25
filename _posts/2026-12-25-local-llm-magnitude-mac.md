@@ -101,7 +101,32 @@ Magnitude 엔진은 Apache-2.0으로 공개돼 있다. 모델 가중치에는 �
 
 두 번째 테스트는 왜 2에서 시작하지 않을까? 처음부터 안내가 꺼져 있으면 기존 코드도 거리 2에서 False를 돌려준다. 한 번 켜진 뒤 정확히 2로 돌아와야 버그를 잡는다. 테스트 쪽에서 원래 코드로 실패하는지 확인하고, 같은 테스트를 수정본에 적용해 통과하는지 살펴본다. 마지막 병합은 두 변경을 함께 검토한 뒤 결정한다.
 
-워크트리가 나누는 것은 작업 파일이다. 같은 맥에서 로컬 모델 두 개를 띄우면 메모리를 함께 쓴다. 원격 모델을 쓰는 에이전트라면 해당 서비스의 사용량 한도도 그대로 적용된다. 이 예시는 특정 엔진을 Orca에 직접 연결해 검증했다는 의미가 아니다.
+워크트리가 나누는 것은 작업 파일이다. 같은 맥에서 로컬 모델 두 개를 띄우면 메모리를 함께 쓴다. 원격 모델을 쓰는 에이전트라면 해당 서비스의 사용량 한도도 그대로 적용된다.
+
+## Orca에서 Magnitude에 받은 모델로 테스트 작성하기
+
+앞의 `cart-test`만 로컬 모델에 맡겨 보자. **Orca에서 작업 폴더를 열고, 그 안에서 실행한 OpenCode가 Magnitude에 추론을 요청한다.** 기존 Codex 연결을 그대로 두고 로컬 작업을 하나 추가하기 좋은 구성이다. 아래는 공식 문서를 조합한 설정 예시다. 이 조합으로 실제 연동 테스트를 하지는 않았다.
+
+1. 같은 맥에 OpenCode를 설치하고 Magnitude에서 호환 모델 하나를 내려받는다. 앞서 Ollama로 받은 모델이 자동으로 표시된다고 가정하지 않는다.
+2. Magnitude 앱의 **Connections → OpenCode → Connect**를 누른다. 연결 카드에서 내려받은 모델을 선택하고 표시된 명령을 복사한다. OpenCode 버전에 따라 실행 옵션이 다르다.
+3. Orca에서 `cart-test` 작업의 터미널을 열고 `pwd`로 작업 폴더를 확인한 뒤 복사한 명령을 실행한다. Magnitude는 계속 켜 둔다.
+4. OpenCode의 모델 선택창에서 공급자가 Magnitude이고 모델이 방금 선택한 항목인지 확인한다. 먼저 “파일을 수정하지 말고 거리 1 → 2에서 원래 함수가 반환하는 값을 설명해 줘”라고 요청한다. 답과 모델 선택을 각각 확인한 뒤 테스트 작성을 맡긴다.
+
+### 클라우드 사용량이 소진되면?
+
+예를 들어 Codex는 클라우드에서 `cart-fix`를 구현하고 Claude Code는 변경 사항을 검토한다. 로컬 OpenCode는 테스트를 작성하고, 필요하면 Hermes를 Magnitude에 별도로 연결해 일일보고 초안을 맡긴다. 24GB 맥에서는 로컬 작업을 한 번에 하나씩 시작하겠다.
+
+클라우드 한도에 걸려도 독립적인 로컬 테스트 작성은 계속할 수 있다. 중단된 세션이 자동으로 넘어가지는 않는다. 마지막 커밋, 아직 커밋하지 않은 변경 사항, 실패한 테스트와 다음 할 일을 기록해 두자. 다른 워크트리에서는 저장 전이거나 커밋하지 않은 수정이 보이지 않으므로 필요한 변경을 먼저 전달한다.
+
+### Codex 자체를 로컬 모델로 쓰려면
+
+대안으로 **Connections → Codex → Connect**에서 모델을 선택하고 Orca 터미널에서 아래 형식으로 실행한다. `MODEL_ID`에는 표시 이름 대신 연결 카드의 정확한 ID를 넣는다.
+
+~~~bash
+codex -c model_provider=magnitude --model magnitude-local/MODEL_ID
+~~~
+
+이 설정은 Codex의 게이트웨이와 모델 목록을 바꾼다. 연결 중에는 클라우드 모델 요청도 Magnitude를 거쳐 제공자에게 전달되므로 사용량 한도가 사라지지 않는다. 기존 방식으로 돌아가려면 Magnitude에서 연결을 해제한 뒤 Codex를 재시작한다.
 
 ## 참고자료
 
@@ -118,3 +143,6 @@ Magnitude 엔진은 Apache-2.0으로 공개돼 있다. 모델 가중치에는 �
 - [Orca · What is Orca?](https://orca.dev/docs)
 - [Stably · Orca](https://github.com/stablyai/orca)
 - [Git · git-worktree](https://git-scm.com/docs/git-worktree)
+- [Magnitude · OpenCode](https://docs.magnitude.dev/integrations/opencode)
+- [Magnitude · Codex](https://docs.magnitude.dev/integrations/codex)
+- [Magnitude · Hermes](https://docs.magnitude.dev/integrations/hermes)
