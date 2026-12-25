@@ -29,6 +29,12 @@ Find DeepSeek V4.1 Flash in [Magnitude’s benchmarks](https://magnitude.dev/ben
 
 At constant rates, generating 200 tokens would take about 6.5 and 50 seconds respectively. That calculation excludes loading the model and processing a long code sample before the first token appears. The machines also differ in compute and memory, so the SSD alone cannot explain the gap. The table leaves open whether this model runs on a 24 GB M2.
 
+### Is a modest GPU enough?
+
+Magnitude supports CPU-only inference. For an idea of speed, match the machine to the model. On an RTX 3060 with 12 GB VRAM, 32 GB system RAM and a PCIe 4.0 SSD, Magnitude reports 77 tokens/s for Qwen 4 35B A3B and 6 tokens/s for DeepSeek V4.1 Flash. Generating 200 tokens alone would take roughly 2.6 and 33 seconds respectively. The draft models also differ, so model size alone cannot explain the gap.
+
+For coding on modest hardware, start with one short function. Record time to first output and whether the fix works. Add one file to the same question. If the editor becomes sluggish even though the model loads, try a smaller model.
+
 ## What goes on the cart?
 
 Imagine carrying the checkout register and just the books readers requested. When the next reader wants the same book, you can hand it over immediately. A trip to a different shelf for every request will slow down even a light cart.
