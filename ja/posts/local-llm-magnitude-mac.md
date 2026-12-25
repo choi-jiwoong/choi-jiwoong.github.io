@@ -93,6 +93,21 @@ def update(distance, visible):
 
 Magnitude のエンジンは Apache-2.0 で公開されている。重みにはモデルごとの利用条件がある。呼び出しごとの API 料金を抑えてもディスク容量と電力、待ち時間は必要だ。小型モデルが解ける問題を把握すれば、大型モデルを待つ価値がある場面も見えてくる。
 
+## Orca で一つのバグを二人のエージェントに任せるなら
+
+最近 [Orca](https://orca.dev/docs) をインストールし、複数のコーディングエージェントをつないで開発している。推論エンジンはモデルの回答を生成する。Orca は作業ごとに Git ワークツリーとターミナルを分け、Codex、Claude Code、Gemini CLI などを並べて使える開発環境だ。同じリポジトリでも作業フォルダが分かれるので、片方の編集中のファイルを元に戻さずに別の作業を進められる。
+
+カートで試すなら、同じコミットから二つの作業を始める。以下は読者向けの演習例だ。両方に「距離が 2 未満のときだけ案内を表示する」と伝える。
+
+| 作業 | 依頼する内容 |
+| --- | --- |
+| `cart-fix` | 表示関数だけを修正し、呼び出し元とテストは変更しないでください。 |
+| `cart-test` | 実装は変更せず、3 → 1 → 3 と 1 → 2 の順に距離を変えるテストを書いてください。 |
+
+二つ目のテストを 2 から始めない理由は何だろう。初めから非表示なら元の関数も距離 2 で False を返す。一度表示してからちょうど 2 に戻るとバグが分かる。元のコードでテストが失敗し、修正後に同じテストが通ることを確認する。両方の変更をまとめてレビューしてからマージを決める。
+
+ワークツリーで分かれるのは作業ファイルだ。同じ Mac で二つのローカルモデルを使えばメモリを共有する。リモートモデルには提供元の利用上限がある。この例では Orca と個別の推論エンジンとの直接接続は検証していない。
+
 ## 参考資料
 
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
@@ -105,3 +120,6 @@ Magnitude のエンジンは Apache-2.0 で公開されている。重みには�
 - [Apple · View memory usage in Activity Monitor on Mac](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
 - [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
 - [ggml-org · llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md)
+- [Orca · What is Orca?](https://orca.dev/docs)
+- [Stably · Orca](https://github.com/stablyai/orca)
+- [Git · git-worktree](https://git-scm.com/docs/git-worktree)

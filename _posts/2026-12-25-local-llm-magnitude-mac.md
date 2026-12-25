@@ -88,6 +88,21 @@ def update(distance, visible):
 
 Magnitude 엔진은 Apache-2.0으로 공개돼 있다. 모델 가중치에는 각 모델의 이용 조건이 적용된다. 로컬 추론에는 호출당 API 요금이 없어도 저장 공간과 전력, 답을 기다리는 시간은 든다. 작은 모델로 해결되는 일과 큰 모델이 필요한 일을 구분하면 그 비용을 어디에 쓸지도 보인다.
 
+## Orca에서 두 에이전트에게 같은 버그를 맡긴다면
+
+최근 [Orca](https://orca.dev/docs)를 설치해 여러 코딩 에이전트를 연결해서 개발하고 있다. 앞에서 고른 엔진은 모델이 답을 만드는 곳이다. Orca는 작업별로 Git 워크트리와 터미널을 나누고 Codex, Claude Code, Gemini CLI 같은 에이전트를 한 화면에서 다루는 개발 도구다. 같은 저장소를 서로 다른 작업 폴더에 펼쳐 두니 한쪽의 수정이 끝날 때까지 다른 쪽에서 파일을 되돌릴 필요가 없다.
+
+책 수레로 돌아가 보자. 다음은 실제 작업 로그 대신 독자가 따라 해 볼 수 있도록 구성한 예시다. Orca에서 같은 커밋을 출발점으로 작업 두 개를 연다. 두 에이전트 모두에게 “거리 2 미만에서만 안내를 표시한다”는 규칙을 준다.
+
+| 작업 | 에이전트에게 줄 요청 |
+| --- | --- |
+| `cart-fix` | 표시 함수만 고쳐 줘. 호출부와 테스트 파일은 그대로 둬. |
+| `cart-test` | 구현은 건드리지 말고 3 → 1 → 3과 1 → 2를 차례로 넣는 테스트를 써 줘. |
+
+두 번째 테스트는 왜 2에서 시작하지 않을까? 처음부터 안내가 꺼져 있으면 기존 코드도 거리 2에서 False를 돌려준다. 한 번 켜진 뒤 정확히 2로 돌아와야 버그를 잡는다. 테스트 쪽에서 원래 코드로 실패하는지 확인하고, 같은 테스트를 수정본에 적용해 통과하는지 살펴본다. 마지막 병합은 두 변경을 함께 검토한 뒤 결정한다.
+
+워크트리가 나누는 것은 작업 파일이다. 같은 맥에서 로컬 모델 두 개를 띄우면 메모리를 함께 쓴다. 원격 모델을 쓰는 에이전트라면 해당 서비스의 사용량 한도도 그대로 적용된다. 이 예시는 특정 엔진을 Orca에 직접 연결해 검증했다는 의미가 아니다.
+
 ## 참고자료
 
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
@@ -100,3 +115,6 @@ Magnitude 엔진은 Apache-2.0으로 공개돼 있다. 모델 가중치에는 �
 - [Apple · View memory usage in Activity Monitor on Mac](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
 - [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
 - [ggml-org · llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md)
+- [Orca · What is Orca?](https://orca.dev/docs)
+- [Stably · Orca](https://github.com/stablyai/orca)
+- [Git · git-worktree](https://git-scm.com/docs/git-worktree)

@@ -93,6 +93,21 @@ For the [book cart queue (Korean)](/posts/solo-game-studio-resume-queue/), I wou
 
 Magnitude releases its engine under Apache-2.0. Each model has its own terms. Local inference can avoid per-call API fees while still consuming disk space, power and time. Knowing which bugs the small model handles tells you when a larger one is worth the wait.
 
+## Two agents, one bug in Orca
+
+I recently installed [Orca](https://orca.dev/docs) and have been developing with several coding agents connected. An inference engine generates answers. Orca organizes work. Its desktop IDE gives tasks separate Git worktrees and terminals, with agents such as Codex, Claude Code and Gemini CLI side by side. Each task has its own checkout, so I can leave unfinished edits in place while another task proceeds.
+
+Here is a proposed exercise with the book cart. Start two tasks from the same commit. Give both agents one rule. Show the prompt only at distances strictly below 2.
+
+| Task | Request |
+| --- | --- |
+| `cart-fix` | Change only the visibility function. Leave callers and tests alone. |
+| `cart-test` | Leave the implementation alone. Write tests for the sequences 3 → 1 → 3 and 1 → 2. |
+
+Why start the second test at 1? If the prompt starts hidden, even the buggy function returns False at 2. You must first make it visible and then move to exactly 2 to catch the error. Check that the tests fail against the original, apply the same tests to the fix and check that they pass. Review the combined changes before merging.
+
+Worktrees separate files. Two local models still share the Mac’s memory, and remote agents remain subject to provider quotas. This exercise does not establish direct compatibility between Orca and any particular inference engine.
+
 ## References
 
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
@@ -105,3 +120,6 @@ Magnitude releases its engine under Apache-2.0. Each model has its own terms. Lo
 - [Apple · View memory usage in Activity Monitor on Mac](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
 - [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
 - [ggml-org · llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md)
+- [Orca · What is Orca?](https://orca.dev/docs)
+- [Stably · Orca](https://github.com/stablyai/orca)
+- [Git · git-worktree](https://git-scm.com/docs/git-worktree)
