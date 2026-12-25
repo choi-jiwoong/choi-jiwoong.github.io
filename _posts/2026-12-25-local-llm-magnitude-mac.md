@@ -1,0 +1,102 @@
+---
+title: "24GB 맥에서 249GB 모델을 돌릴 수 있을까? — Magnitude와 로컬 LLM 도구 4가지"
+description: "SSD에서 전문가 가중치를 읽는 방식과 작은 모델을 메모리에 올리는 방식을 비교한다. M2 맥에서 코드 리뷰를 맡기기 전 확인할 세 가지도 정리했다."
+date: 2026-12-25 15:00:00 +0900
+topic: ai
+categories: [AI]
+tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
+---
+
+도서관 게임에서 책 수레 옆을 지나가면 안내 문구가 나타난다. 문제는 수레에서 멀어져도 글자가 남는다는 것이다. 이 버그를 찾는 데 249GB짜리 모델이 필요할까?
+
+[Magnitude 소개 영상](https://www.youtube.com/watch?v=l7ep2VUZzpk)을 보고 먼저 궁금했던 건 작은 맥에 얼마나 큰 모델을 올릴 수 있느냐였다. 그런데 코드 한 줄을 고치는 동안 매번 답을 기다린다고 생각하면 기준이 달라진다. **M2 맥북 프로 24GB라면 작은 모델로 버그를 재현할 질문부터 만들고, 그 모델이 놓치는 문제가 생겼을 때 큰 모델을 비교하겠다.**
+
+여기서 로컬 LLM을 만든다는 말은 이미 학습된 가중치를 내려받아 내 컴퓨터에서 답을 생성하는 환경을 꾸린다는 뜻이다. 아래 수치는 공개 자료에서 확인했다. 이 맥에서 모델을 실행하거나 속도를 측정하지 않았다.
+
+## 초당 31토큰이라는 숫자에서 빠진 것
+
+Magnitude의 [벤치마크 표](https://magnitude.dev/benchmarks)에서 DeepSeek V4.1 Flash를 찾아보자. 배포 파일은 249GB이고, DSpark가 다음 토큰 후보를 제안하는 구성이다.
+
+| 장비 | 저장장치 | 출력 생성 속도 |
+| --- | --- | --- |
+| RTX 5090 32GB와 시스템 RAM 64GB | PCIe 5.0 SSD | 초당 31토큰 |
+| Mac mini M2 Pro 통합 메모리 32GB | 내장 SSD | 초당 4토큰 |
+
+속도가 일정하다고 가정하고 출력 200토큰을 나눠 보면 약 6.5초와 50초다. 모델을 여는 시간과 긴 코드를 읽고 첫 글자를 내놓기까지의 시간은 이 계산에서 빠져 있다. 두 장비는 칩과 메모리까지 달라서 차이를 SSD 하나로 설명할 수도 없다. 이 표로 **M2 24GB에서 같은 모델이 실행되는지**는 알 수 없다.
+
+## 수레에 책을 모두 싣지 않아도 되는 이유
+
+도서관에서 매번 필요한 대출 대장과 오늘 요청받은 책만 수레에 싣는다고 해 보자. 다음 독자가 같은 책을 찾으면 바로 건네면 된다. 매번 다른 서가로 가야 한다면 가벼운 수레로도 오래 걸린다.
+
+MoE(Mixture of Experts) 모델에는 입력에 따라 선택되는 여러 계산 모듈, 즉 전문가가 있다. 라우터가 각 층에서 쓸 전문가를 고른다. Magnitude는 전문가 가중치를 RAM과 SSD에서 읽어 온다. 자주 쓰는 가중치가 메모리에 남아 있다면 디스크를 다시 읽는 일을 줄일 수 있다.
+
+위 모델의 공식 표에는 전체 552B 중 16B 활성, 전문가 384개 중 토큰당 6개라고 적혀 있다. 하나는 파라미터 수, 다른 하나는 전문가 수다. 어느 비율도 필요한 메모리의 비율로 바로 쓸 수 없다. 공통으로 쓰는 가중치와 대화 문맥을 보관하는 KV 캐시에도 공간이 든다. 애플 실리콘에서는 CPU와 GPU가 같은 통합 메모리를 쓰므로 24GB에 별도 그래픽 메모리를 더해 계산하면 안 된다.
+
+## Magnitude 말고 무엇을 써볼까?
+
+| 도구 | 고르는 상황 | 먼저 확인할 제약 |
+| --- | --- | --- |
+| Magnitude | 앱에서 큰 MoE를 고르고 Hermes 같은 에이전트에 연결하고 싶다 | 모델별 지원 장비와 디스크 여유 |
+| mlx-moe-offload | 맥에서 선택한 전문가만 SSD에서 읽는 과정을 코드로 보고 싶다 | 별도 실험 프로젝트다. 지원하는 모델 구조를 확인한다 |
+| llama.cpp | GGUF 모델에서 CPU와 GPU에 맡길 부분을 조절하고 싶다 | `--cpu-moe`는 전문가 가중치를 CPU 쪽에 둔다. SSD에서 미리 읽는 기능과는 다르다 |
+| MLX LM | 맥에서 Python으로 입력 처리와 메모리 사용을 조절하고 싶다 | `--prefill-step-size`를 줄이면 긴 입력의 최대 메모리 사용량을 낮출 수 있지만 처리 시간이 늘 수 있다 |
+| Ollama | 터미널에서 작은 모델로 질문을 반복하고 싶다 | 로컬 모델인지 확인하고 문맥 길이를 정한다 |
+
+원리가 가장 가까운 도구는 **mlx-moe-offload**다. 이 프로젝트의 Inkling 2비트 예시에서는 늘 메모리에 두는 부분만 약 35GB다. SSD에 약 270GB를 남겨도 24GB 맥에는 상주 부분부터 들어가지 않는다. 모델을 받기 전 가장 먼저 찾아볼 숫자다.
+
+## 작은 모델에 코드 리뷰 한 건 맡겨 보기
+
+[Ollama 시작 안내](https://docs.ollama.com/quickstart)에 따라 설치하고 앱을 연 뒤 터미널에서 실행한다. 모델 목록의 다운로드 크기는 약 2.5GB다. 실행 중 메모리 사용량은 이보다 커질 수 있다.
+
+~~~bash
+ollama run qwen3:4b
+~~~
+
+대화창에서 다음 설정을 먼저 입력한다. 4096은 짧은 실습을 위한 시작값이다.
+
+~~~text
+/set parameter num_ctx 4096
+~~~
+
+이어서 아래 질문을 보낸다. 매 프레임 같은 함수를 호출한다는 전제가 중요하다.
+
+~~~text
+매 프레임 아래 함수를 호출한다. 처음에 visible은 False다.
+거리가 3 → 1 → 3일 때 매번 반환되는 값과
+마지막에 안내가 남는 이유를 설명해 줘.
+함수 한 줄로 고치고 거리 2에서 기대할 결과도 써 줘.
+
+def update(distance, visible):
+    if distance < 2:
+        visible = True
+    return visible
+~~~
+
+직접 따라가면 답은 `False → True → True`다. 멀어졌을 때 이전 값을 그대로 돌려준다. 함수 본문을 `return distance < 2`로 바꾸면 마지막은 False가 되고, 정확히 2일 때도 False다. 이 기준은 코드를 읽어 얻은 기대값이다. 모델이 실제로 낸 답은 아니다.
+
+다른 터미널에서 `ollama ps`로 로드된 모델을 확인하고, 맥의 활성 상태 보기에서 메모리 탭을 연다. 같은 질문을 다시 할 때와 관련 파일을 더 붙일 때 다음 세 가지를 기록해 보자.
+
+1. **정확성** — 기존 동작과 수정 후 동작을 구분하고 경계값 2까지 맞혔는가?
+2. **대기 시간** — 처음 실행할 때와 두 번째 질문에서 답이 시작되기까지 각각 얼마나 걸렸는가?
+3. **작업 여유** — 편집기를 켠 채 메모리 압력이 올라가거나 스왑 사용량이 계속 늘어나는가?
+
+첫 질문부터 틀리면 더 나은 모델과 비교할 근거가 생긴다. 짧은 질문은 맞히는데 파일을 추가할 때만 느려지면, 먼저 관련 함수와 호출부만 남겨 본다. 이때 바꾸는 조건은 한 번에 하나다.
+
+## 에이전트에 연결하기 전
+
+[책 수레 작업 큐](/posts/solo-game-studio-resume-queue/)에 붙인다면 첫 임무는 수정안 작성까지만 맡기겠다. 코드 실행과 파일 변경은 별도로 승인한다. 모델이 로컬에서 돌아가도 에이전트가 웹 검색이나 원격 도구를 호출할 수 있다. Ollama의 로컬 전용 설정인 `OLLAMA_NO_CLOUD=1`도 다른 프로그램의 통신까지 막아 주지는 않는다.
+
+Magnitude 엔진은 Apache-2.0으로 공개돼 있다. 모델 가중치에는 각 모델의 이용 조건이 적용된다. 로컬 추론에는 호출당 API 요금이 없어도 저장 공간과 전력, 답을 기다리는 시간은 든다. 작은 모델로 해결되는 일과 큰 모델이 필요한 일을 구분하면 그 비용을 어디에 쓸지도 보인다.
+
+## 참고자료
+
+- [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
+- [huckiyang · mlx-moe-offload](https://github.com/huckiyang/mlx-moe-offload)
+- [ggml-org · llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [MLX · MLX LM](https://github.com/ml-explore/mlx-lm)
+- [Ollama · Quickstart](https://docs.ollama.com/quickstart)
+- [Ollama · qwen3:4b](https://ollama.com/library/qwen3:4b)
+- [Ollama · Local FAQ](https://docs.ollama.com/faq)
+- [Apple · View memory usage in Activity Monitor on Mac](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+- [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
+- [ggml-org · llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md)

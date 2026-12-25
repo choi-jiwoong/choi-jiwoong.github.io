@@ -1,0 +1,107 @@
+---
+layout: edition
+locale: en
+lang: en-US
+original_url: /posts/local-llm-magnitude-mac/
+permalink: /en/posts/local-llm-magnitude-mac/
+title: "Can a 24 GB Mac run a 249 GB model? Magnitude and four local LLM tools"
+description: "Compare streaming MoE experts from SSD with keeping a smaller model in memory. Try a code review with a predictable answer on an M2 Mac."
+date: 2026-12-25 15:00:00 +0900
+topic: ai
+categories: [AI]
+tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
+---
+
+In a library game, a prompt appears when you approach the book cart. Walk away and it stays on screen. Do you need a 249 GB model to find that bug?
+
+After watching [this introduction to Magnitude](https://www.youtube.com/watch?v=l7ep2VUZzpk), I wondered how large a model a small Mac could load. Waiting for an answer after every edit changes the question. **On a 24 GB M2 MacBook Pro, I would start with a reproducible bug and a small model. A missed case gives me a reason to compare a larger one.**
+
+Here, building a local LLM setup means downloading pretrained weights and generating answers on your machine. The numbers below come from published documentation. I did not run or benchmark these models on this Mac.
+
+## What 31 tokens per second leaves out
+
+Find DeepSeek V4.1 Flash in [Magnitude’s benchmarks](https://magnitude.dev/benchmarks). The model download is 249 GB. The setup uses DSpark to propose candidate tokens.
+
+| Machine | Storage | Decode speed |
+| --- | --- | --- |
+| RTX 5090 with 32 GB VRAM and 64 GB system RAM | PCIe 5.0 SSD | 31 tokens/s |
+| Mac mini M2 Pro with 32 GB unified memory | Internal SSD | 4 tokens/s |
+
+At constant rates, generating 200 tokens would take about 6.5 and 50 seconds respectively. That calculation excludes loading the model and processing a long code sample before the first token appears. The machines also differ in compute and memory, so the SSD alone cannot explain the gap. The table leaves open whether this model runs on a 24 GB M2.
+
+## What goes on the cart?
+
+Imagine carrying the checkout register and just the books readers requested. When the next reader wants the same book, you can hand it over immediately. A trip to a different shelf for every request will slow down even a light cart.
+
+A mixture-of-experts (MoE) model has modules called experts. A router selects which experts to use at each MoE layer. Magnitude streams expert weights from RAM and SSD. Keeping frequently used weights in memory can save repeated disk reads.
+
+The table lists 16B active parameters out of 552B and six experts per token out of 384. Those ratios count different things. Neither tells you what fraction of the file must fit in memory. Shared weights and the key/value cache for context also take space. Apple silicon shares unified memory between CPU and GPU. You cannot add a separate VRAM allowance to those 24 GB.
+
+## Choosing a tool
+
+| Tool | When to try it | Check first |
+| --- | --- | --- |
+| Magnitude | Pick a large MoE in an app and connect an agent such as Hermes | Hardware support for that model and free disk space |
+| mlx-moe-offload | Inspect how a Mac pages selected experts from SSD | This independent experiment targets particular model architectures |
+| llama.cpp | Control how a GGUF model uses CPU and GPU | `--cpu-moe` keeps expert weights on the CPU side. It does not specify SSD prefetching |
+| MLX LM | Tune prompt processing in Python on a Mac | Smaller `--prefill-step-size` can lower peak memory during long prompts at the cost of processing time |
+| Ollama | Repeat a small test from the terminal | Choose a local model and set the context size |
+
+**mlx-moe-offload** is the closest match in approach. Its two-bit Inkling example needs about 35 GB for the resident portion alone. Keeping roughly 270 GB on disk still leaves more than a 24 GB Mac can hold. Look for the resident size before starting a download.
+
+## Give a small model one review
+
+Follow the [Ollama quickstart](https://docs.ollama.com/quickstart), open the app and run this command. The listed download is about 2.5 GB. Runtime memory can be higher.
+
+~~~bash
+ollama run qwen3:4b
+~~~
+
+In the chat, set a starting context size for this short exercise.
+
+~~~text
+/set parameter num_ctx 4096
+~~~
+
+Then send this prompt.
+
+~~~text
+This function runs every frame. Initially visible is False.
+For distances 3 → 1 → 3, list each return value and explain
+why the prompt remains visible. Replace the body with one line
+and give the expected result at distance 2.
+
+def update(distance, visible):
+    if distance < 2:
+        visible = True
+    return visible
+~~~
+
+Tracing the original gives `False → True → True`. Walking away preserves the previous value. With `return distance < 2`, the final result becomes False and exactly 2 also gives False. This is the expected answer from reading the code, not a recorded model response.
+
+Run `ollama ps` in another terminal and open the Memory tab in Activity Monitor. Repeat the prompt, then add relevant files. Record three things.
+
+1. **Correctness.** Does it distinguish the original and fixed behavior and handle exactly 2?
+2. **Latency.** How long before output starts on the first and second requests?
+3. **Headroom.** With the editor open, does memory pressure rise or swap usage keep growing?
+
+A wrong answer on the short case gives you a reason to compare models. If the answer is correct but adding files stalls generation, keep just the function and its caller first. Change one variable at a time.
+
+## Before connecting an agent
+
+For the [book cart queue (Korean)](/posts/solo-game-studio-resume-queue/), I would start with a proposed patch and require separate approval for file edits and execution. An agent can still use web search or remote tools. Ollama’s `OLLAMA_NO_CLOUD=1` setting cannot block other programs from making network requests.
+
+Magnitude releases its engine under Apache-2.0. Each model has its own terms. Local inference can avoid per-call API fees while still consuming disk space, power and time. Knowing which bugs the small model handles tells you when a larger one is worth the wait.
+
+## References
+
+- [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
+- [huckiyang · mlx-moe-offload](https://github.com/huckiyang/mlx-moe-offload)
+- [ggml-org · llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [MLX · MLX LM](https://github.com/ml-explore/mlx-lm)
+- [Ollama · Quickstart](https://docs.ollama.com/quickstart)
+- [Ollama · qwen3:4b](https://ollama.com/library/qwen3:4b)
+- [Ollama · Local FAQ](https://docs.ollama.com/faq)
+- [Apple · View memory usage in Activity Monitor on Mac](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+- [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
+- [ggml-org · llama.cpp CLI](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md)

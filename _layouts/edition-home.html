@@ -4,5 +4,5 @@ layout: default
 <section class="knowledge-hero"><div><p class="eyebrow">SEA4 / ENGINEERING NOTES</p><h1>{{ page.title }}</h1><p class="intro">{{ page.description }}</p></div><div class="studio-scene" aria-hidden="true"></div></section>
 <section class="editions">
 {% assign editions = site.pages | where: 'locale', page.locale | where: 'layout', 'edition' | sort: 'date' | reverse %}
-{% for entry in editions %}<a href="{{ entry.url }}"><small>{{ entry.date | date: '%Y.%m.%d' }} · {{ entry.series }} #{{ entry.series_order }}</small><h2>{{ entry.title | escape }}</h2><p>{{ entry.description | escape }}</p></a>{% endfor %}
+{% for entry in editions %}<a href="{{ entry.url }}"><small>{{ entry.date | date: '%Y.%m.%d' }}{% if entry.series %} · {{ entry.series }} #{{ entry.series_order }}{% endif %}</small><h2>{{ entry.title | escape }}</h2><p>{{ entry.description | escape }}</p></a>{% endfor %}
 </section>
