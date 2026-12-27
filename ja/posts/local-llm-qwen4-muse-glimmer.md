@@ -7,11 +7,12 @@ permalink: /ja/posts/local-llm-qwen4-muse-glimmer/
 title: "同じ30B級でも何が違う？ Qwen4 と Muse Glimmer 1.5 のローカル LLM 選び"
 description: "MoE と Dense、GGUF の配布サイズ、24・32・64GB の Mac と VRAM 8GB の PC の初期設定、実務の検証基準を整理します。"
 date: 2026-12-27 16:42:00 +0900
+last_modified_at: 2026-12-27 19:11:00 +0900
 topic: ai
 series: local-llm-lab
 series_order: 2
 categories: [AI]
-tags: [Qwen4, Muse Glimmer, Local LLM, GGUF, MoE, llama.cpp, Orca]
+tags: [Qwen4, Muse Glimmer, Local LLM, GGUF, MoE, Magnitude, Orca]
 ---
 
 [前回の記事](/ja/posts/local-llm-magnitude-mac/) では Magnitude と SSD オフロードを取り上げた。今回はブックカートの作業キューに使う **モデルそのもの** を選ぶ。案内表示のバグ修正、貸出明細の検算、長い仕様書から根拠を探す作業に、同じモデルを使うべきだろうか。
@@ -52,45 +53,21 @@ GGUF ごとに混合精度や変換の方式が異なる。同じ4ビットと�
 | M2 統合メモリ24GB | Glimmer UD-Q3_K_XL または UD-Q4_K_XL、難しければ小型モデル | 4K |
 | 統合メモリ32GB | Glimmer UD-Q4_K_XL、lazy loading 対応エンジンで Qwen4 UD-IQ3_S（29.8GB） | 4K → 8K |
 | 統合メモリ64GB | Qwen4 UD-Q4_K_XL と Glimmer UD-Q5_K_M を比較 | 8K → 32K |
-| Windows RTX 8GB + RAM 32GB | Qwen4 UD-IQ3_S + CPU エキスパート配置、必要なら小さい量子化やモデル | 4K |
+| Windows RTX 8GB + RAM 32GB | 既存の Magnitude Qwen3.6、対応確認後に Qwen4 を検討 | 4K |
 
 この表は **未測定の開始候補** であり、動作要件の保証ではない。メモリ帯域やほかのアプリも影響する。24GBではエディタ、ブラウザ、ゲームエンジンと共存するため、Glimmer でも短い文脈からメモリプレッシャーを確認する。64GBでも Q8 で余裕を使い切るより、テストに通る Q4 で作業領域を残す方がよい場合がある。
 
-## 3. RTX 8GB + RAM 32GB の PC で Qwen4 を始める
+## 3. RTX 8GB + RAM 32GB の PC で実行環境を選ぶ
 
-現在の llama.cpp サーバー文書では、MoE エキスパートを CPU に配置する設定、mmap、埋め込み行を必要に応じて読む lazy loading を個別に指定できる。Magnitude のエキスパート予測・先読みと同じ機能ではない。CUDA 対応ビルドが Qwen4 と以下のオプションをサポートするか先に確認する。以下は設定例で、実際の GPU で試したものではない。
+Windows では OS のアプリケーション制御ポリシーにより直接サーバーを起動できない構成を実習対象から除外する。セキュリティポリシーの変更や回避は行わない。代わりに[第3回の実験](/ja/posts/local-llm-rtx2070-qwen36-tuning/)で動作を確認した Magnitude と OpenCode の既存接続を使う。
 
-~~~powershell
-.\llama-server.exe --version
-.\llama-server.exe --help
-.\llama-server.exe -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_S `
-  --host 127.0.0.1 --port 8080 -np 1 -c 4096 `
-  --cpu-moe --load-mode mmap --lazy-mode on --no-mmproj
-~~~
-
-初回は Hugging Face からモデルをダウンロードするのでディスクの空き容量が必要だ。サーバー起動後、ブラウザの `http://127.0.0.1:8080` でテキストを一件送る。他の PC には公開しない。4K は短い確認用であり、大規模コードの最終設定ではない。
-
-- `--cpu-moe`：エキスパート重みを CPU メモリ側に置く。
-- `--load-mode mmap --lazy-mode on`：対応する埋め込み行を必要時にファイルから読む。ディスク I/O と OS のページキャッシュ負荷は残る。
-- `-np 1 -c 4096`：リクエストスロットを一つにし、短い文脈で開始する。
-- `--no-mmproj`：テキスト確認時に画像 projector の自動ロードを除く。
-
-自動配置での GPU メモリ使用量をタスクマネージャーと起動ログで確認する。成功後に限り `--cpu-moe` を `--n-cpu-moe 39` に置き換えて試す。先頭 N 層のエキスパートを CPU に残す指定なので N を減らすと GPU に置けるエキスパートが増えるが、実際の配置はほかの設定と空きメモリにも依存する。OOM の場合は元に戻すか GPU 層数、文脈長を減らす。`-ngl 999` の強制指定で8GBに収まる保証はない。
-
-KV キャッシュがボトルネックなら対応ビルドで `-fa on -ctk q8_0 -ctv q8_0` を別途比較する。対応と品質はモデル・バックエンド次第だ。プロンプトの RAM キャッシュが問題なら `--cache-ram 0` も候補だが、モデルと KV キャッシュ全体を制限する設定ではない。ドライバのフォールバック設定を一律に変える前に原因を確認する。8GB環境で毎秒20～27トークンや64K文脈は保証できない。
+Qwen4 自体はこの8GB PC で直接検証していない。まず Magnitude の対応モデルを確認し、互換性のある量子化があれば短い文脈から始め、GPU・RAM・ディスク使用量と作業完了を確認する。未対応またはメモリ不足の場合は既存の Qwen3.6 や小型モデルを選ぶ。8GB GPU で毎秒20～27トークンや64K文脈は保証できない。
 
 ## 4. Mac で Glimmer 1.5 を始める
 
-Meta の導入ガイドでは1.5の対応が各エンジンに取り込まれている途中であると注意している。モデルファイルがあっても既存の llama.cpp、LM Studio、Ollama で即座に使えるとは限らない。公式 Getting Started で必要な変更と導入バージョンを確認する。対応サーバーを用意した場合、Unsloth 配布版を使うテキスト専用の初期設定は次のようになる。
+Meta の公式導入ガイドに従い、エンジンの対応状況と必要なバージョンを先に確認する。モデルファイルがあっても実行は保証されない。直接サーバーを起動するコマンドではなく、[Meta の muse-inference 公式導入ガイド](https://github.com/meta-models/muse-inference)を参照する。対応する Mac 環境で検討できる別経路であり、本記事では実行していない。
 
-~~~bash
-llama-server -hf unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL \
-  --host 127.0.0.1 --port 8080 -np 1 -c 4096 --no-mmproj
-~~~
-
-先に Qwen4 のサーバーを止めてから起動する。24GBの Mac でメモリプレッシャーやスワップが大きく増える場合は、小さい量子化やモデルに替える。Glimmer の公式カードには reasoning effort の `low`、`medium`、`high`、`xhigh` が記載されている。対応クライアントでは単純な依頼と複雑な依頼で設定を変えられる。生成された説明を画面上で隠すことと推論設定を変えることは別だ。画像やチャートの確認には対応 projector を別途ロードする。
-
-対応する llama.cpp ビルドがなければ、Meta 自身の [muse-inference](https://github.com/meta-models/muse-inference) も候補となる。対応する Mac 環境で公式導入手順に従い、`uv pip install muse-inference`、`muse-inference pull glimmer_1_5`、`muse-inference serve` の順で実行する。GGUF とは異なる実行形式を取得し、標準のテキストモデルの API アドレスは `http://127.0.0.1:8000/v1` となる。この方法も実行はしていない。
+24GB の Mac でメモリプレッシャーやスワップが大きく増える場合は小さい量子化や小型モデルに替える。公式カードの reasoning effort 設定と、生成された説明を画面上で隠す機能は区別する。画像やチャートの検証には対応するビジョン構成も必要だ。
 
 ## 5. 速度と正確さをどう比較するか
 
@@ -131,7 +108,7 @@ assert total([]) == 0
 
 ## 6. Orca と Hermes で仕事を分ける
 
-例えば Qwen4 が文書検索のテストを素早く通過したなら、Orca の検索・下書きチケットを任せる。Glimmer が回帰テストでよりよい結果ならレビュー候補にする。Hermes や OpenCode ではローカルサーバーの OpenAI 互換アドレス `http://127.0.0.1:8080/v1` と実際のモデル ID を設定し、ツール呼び出し形式の互換性も確認する。API 互換だけではツール実行やエージェントの正しさは保証されない。
+例えば Qwen4 が文書検索のテストを素早く通過したなら、Orca の検索・下書きチケットを任せる。Glimmer が回帰テストでよりよい結果ならレビュー候補にする。Hermes や OpenCode では選んだ実行エンジンの公式連携ガイドに従い、実際のモデル ID とツール呼び出しの互換性を確認する。API 互換だけではツール実行やエージェントの正しさは保証されない。
 
 24GBの Mac では二つのモデルを同時にロードするより、一つの作業が終わってからサーバーを切り替えるキューが現実的な出発点だ。クラウドの利用上限に達しても独立したローカル作業は続けられるが、中断したセッションの状態が自動で移るわけではない。コード反映、外部アクセス、重要な計算はテストと明示的な承認で確認する。**モデル選びは速度順位ではなく、作業ごとの合格条件と実際のメモリの余裕で決めたい。**
 
@@ -146,5 +123,4 @@ assert total([]) == 0
 - [Unsloth · Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 - [Unsloth · Muse-Glimmer-1.5-30B-GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF)
 - [Unsloth · Qwen4 Usage Guide](https://unsloth.ai/docs/models/qwen4)
-- [ggml-org · llama.cpp server documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [Magnitude · Benchmarks](https://magnitude.dev/benchmarks)
