@@ -14,7 +14,7 @@ tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 
 In a library game, a prompt appears when you approach the book cart. Walk away and it stays on screen. Do you need a 249 GB model to find that bug?
 
-After watching [this introduction to Magnitude](https://www.youtube.com/watch?v=l7ep2VUZzpk), I wondered how large a model a small Mac could load. Waiting for an answer after every edit changes the question. **On a 24 GB M2 MacBook Pro, I would start with a reproducible bug and a small model. A missed case gives me a reason to compare a larger one.**
+[Magnitude’s official website](https://magnitude.dev/) describes an inference engine that distributes models across GPU memory, RAM and SSD. How large a model could a small Mac load this way? Waiting for an answer after every edit changes the question. **On a 24 GB M2 MacBook Pro, I would start with a reproducible bug and a small model. A missed case gives me a reason to compare a larger one.**
 
 Here, building a local LLM setup means downloading pretrained weights and generating answers on your machine. The numbers below come from published documentation. I did not run or benchmark these models on this Mac.
 
@@ -141,6 +141,7 @@ Connecting changes the Codex gateway and model catalog. Hosted requests also pas
 
 ## References
 
+- [Magnitude · Official website](https://magnitude.dev/)
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
 - [huckiyang · mlx-moe-offload](https://github.com/huckiyang/mlx-moe-offload)
 - [ggml-org · llama.cpp](https://github.com/ggml-org/llama.cpp)

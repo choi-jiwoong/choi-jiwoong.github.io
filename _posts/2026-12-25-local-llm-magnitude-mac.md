@@ -9,7 +9,7 @@ tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 
 도서관 게임에서 책 수레 옆을 지나가면 안내 문구가 나타난다. 문제는 수레에서 멀어져도 글자가 남는다는 것이다. 이 버그를 찾는 데 249GB짜리 모델이 필요할까?
 
-[Magnitude 소개 영상](https://www.youtube.com/watch?v=l7ep2VUZzpk)을 보고 먼저 궁금했던 건 작은 맥에 얼마나 큰 모델을 올릴 수 있느냐였다. 그런데 코드 한 줄을 고치는 동안 매번 답을 기다린다고 생각하면 기준이 달라진다. **M2 맥북 프로 24GB라면 작은 모델로 버그를 재현할 질문부터 만들고, 그 모델이 놓치는 문제가 생겼을 때 큰 모델을 비교하겠다.**
+[Magnitude 공식 홈페이지](https://magnitude.dev/)는 GPU·RAM·SSD에 모델을 나누어 실행하는 추론 엔진을 소개한다. 이 방식으로 작은 맥에 얼마나 큰 모델을 올릴 수 있을까? 그런데 코드 한 줄을 고치는 동안 매번 답을 기다린다고 생각하면 기준이 달라진다. **M2 맥북 프로 24GB라면 작은 모델로 버그를 재현할 질문부터 만들고, 그 모델이 놓치는 문제가 생겼을 때 큰 모델을 비교하겠다.**
 
 여기서 로컬 LLM을 만든다는 말은 이미 학습된 가중치를 내려받아 내 컴퓨터에서 답을 생성하는 환경을 꾸린다는 뜻이다. 아래 수치는 공개 자료에서 확인했다. 이 맥에서 모델을 실행하거나 속도를 측정하지 않았다.
 
@@ -136,6 +136,7 @@ codex -c model_provider=magnitude --model magnitude-local/MODEL_ID
 
 ## 참고자료
 
+- [Magnitude · Official website](https://magnitude.dev/)
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
 - [huckiyang · mlx-moe-offload](https://github.com/huckiyang/mlx-moe-offload)
 - [ggml-org · llama.cpp](https://github.com/ggml-org/llama.cpp)

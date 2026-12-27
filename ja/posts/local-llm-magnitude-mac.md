@@ -14,7 +14,7 @@ tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 
 図書館のゲームでブックカートに近づくと案内が出る。離れても表示が消えない。このバグを見つけるのに 249GB のモデルが必要だろうか。
 
-[Magnitude の紹介動画](https://www.youtube.com/watch?v=l7ep2VUZzpk)を見て、小さな Mac にどれほど大きなモデルを載せられるのか気になった。ところが一行直すたびに回答を待つと考えると、選ぶ基準が変わる。**メモリ 24GB の M2 MacBook Pro なら、まず再現できるバグを小型モデルに渡し、見落とした問題があれば大型モデルと比べたい。**
+[Magnitude の公式サイト](https://magnitude.dev/) では、GPU・RAM・SSD にモデルを分散する推論エンジンが紹介されている。この方法で小さな Mac にどれほど大きなモデルを載せられるだろうか。ところが一行直すたびに回答を待つと考えると、選ぶ基準が変わる。**メモリ 24GB の M2 MacBook Pro なら、まず再現できるバグを小型モデルに渡し、見落とした問題があれば大型モデルと比べたい。**
 
 ここでは学習済みの重みをダウンロードし、手元で回答を生成する環境を作る。数値は公開資料に基づく。この Mac でモデルの実行や速度測定は行っていない。
 
@@ -141,6 +141,7 @@ codex -c model_provider=magnitude --model magnitude-local/MODEL_ID
 
 ## 参考資料
 
+- [Magnitude · Official website](https://magnitude.dev/)
 - [Magnitude · Magnitude](https://github.com/magnitudedev/magnitude)
 - [huckiyang · mlx-moe-offload](https://github.com/huckiyang/mlx-moe-offload)
 - [ggml-org · llama.cpp](https://github.com/ggml-org/llama.cpp)
