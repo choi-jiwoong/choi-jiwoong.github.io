@@ -8,6 +8,8 @@ title: "24GB の Mac で 249GB のモデルは動く？ Magnitude とローカ�
 description: "SSD から必要なエキスパートを読む方式と、小型モデルをメモリに載せる方式を比較。M2 Mac でコードレビューを試す手順も紹介します。"
 date: 2026-12-25 15:00:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 1
 categories: [AI]
 tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 ---

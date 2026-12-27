@@ -3,6 +3,8 @@ title: "같은 30B급인데 왜 다를까? — Qwen4와 Muse Glimmer 1.5 로컬 
 description: "MoE와 Dense의 차이, 실제 GGUF 파일 크기, 24·32·64GB 맥과 VRAM 8GB PC에서 시작할 설정을 살펴보고 실무 검증 기준을 만든다."
 date: 2026-12-27 16:42:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 2
 categories: [AI]
 tags: [Qwen4, Muse Glimmer, Local LLM, GGUF, MoE, llama.cpp, Orca]
 ---

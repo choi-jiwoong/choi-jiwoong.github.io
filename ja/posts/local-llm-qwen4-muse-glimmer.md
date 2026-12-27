@@ -8,6 +8,8 @@ title: "同じ30B級でも何が違う？ Qwen4 と Muse Glimmer 1.5 のロー�
 description: "MoE と Dense、GGUF の配布サイズ、24・32・64GB の Mac と VRAM 8GB の PC の初期設定、実務の検証基準を整理します。"
 date: 2026-12-27 16:42:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 2
 categories: [AI]
 tags: [Qwen4, Muse Glimmer, Local LLM, GGUF, MoE, llama.cpp, Orca]
 ---

@@ -8,6 +8,8 @@ title: "Can a 24 GB Mac run a 249 GB model? Magnitude and four local LLM tools"
 description: "Compare streaming MoE experts from SSD with keeping a smaller model in memory. Try a code review with a predictable answer on an M2 Mac."
 date: 2026-12-25 15:00:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 1
 categories: [AI]
 tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 ---

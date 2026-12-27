@@ -3,6 +3,8 @@ title: "24GB 맥에서 249GB 모델을 돌릴 수 있을까? — Magnitude와 �
 description: "SSD에서 전문가 가중치를 읽는 방식과 작은 모델을 메모리에 올리는 방식을 비교한다. M2 맥에서 코드 리뷰를 맡기기 전 확인할 세 가지도 정리했다."
 date: 2026-12-25 15:00:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 1
 categories: [AI]
 tags: [Magnitude, Ollama, MLX, llama.cpp, MoE, Apple Silicon]
 ---

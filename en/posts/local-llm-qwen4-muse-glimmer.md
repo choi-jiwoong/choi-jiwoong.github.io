@@ -8,6 +8,8 @@ title: "Qwen4 vs Muse Glimmer 1.5 — choosing a local LLM for your hardware"
 description: "Compare MoE and dense architectures, GGUF download sizes, and starting configurations for 24–64 GB Macs and an 8 GB VRAM PC."
 date: 2026-12-27 16:42:00 +0900
 topic: ai
+series: local-llm-lab
+series_order: 2
 categories: [AI]
 tags: [Qwen4, Muse Glimmer, Local LLM, GGUF, MoE, llama.cpp, Orca]
 ---
