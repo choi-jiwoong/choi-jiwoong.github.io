@@ -7,6 +7,7 @@ permalink: /en/posts/local-llm-rtx2070-qwen36-tuning/
 title: "Tuning a local LLM on an RTX 2070 SUPER — Qwen3.6 experiments"
 description: "A practical record of context, reasoning effort and Python execution tuning on an 8 GB VRAM PC using Magnitude, OpenCode and Orca."
 date: 2026-12-27 16:52:00 +0900
+last_modified_at: 2026-12-27 17:06:44 +0900
 topic: ai
 series: local-llm-lab
 series_order: 3
@@ -39,7 +40,7 @@ Could an older GPU solve coding problems as well as a cloud developer bot? In th
 Qwen's official model card describes 35B total and 3B active parameters. Having 3B active does not eliminate storage for the other weights. Unsloth currently lists its UD-Q2_K_XL download at 12.3 GB. The recorded 13.5 GB is retained; whether it is the same file or includes auxiliary files is unknown. Download size is not runtime memory usage.
 
 ~~~text
-Orca main bot
+Orca main bot (Codex)
 ├── Developer bot
 │   └── Antigravity
 └── Local LLM bot
@@ -49,6 +50,12 @@ Orca main bot
 ~~~
 
 The main bot distributes the same problems, collects answers, and compares scores and times. The diagram describes the experiment's roles, not an out-of-the-box automated benchmark feature of Orca. The exact model and version behind the developer bot were not recorded, so these are not official performance figures for a named cloud model.
+
+In the recorded setup, the model was selected through Magnitude's Connections → OpenCode. The official integration guide also documents the following PowerShell connection command. Select the downloaded Magnitude model in OpenCode, then assign the OpenCode agent to the local bot in Orca. Model selection may differ by installed version.
+
+~~~powershell
+magnitude connections connect opencode
+~~~
 
 ## 2. First test — baseline
 
@@ -61,6 +68,8 @@ Without special tuning, the agents received arithmetic, Python debugging and alg
 
 The local agent handled simple calculations but misunderstood Python object references and omitted parts of functions for algorithm tasks. Before switching models, the experiment changed the execution environment and answer workflow.
 
+The three tasks were arithmetic (1 point), debugging a mutable Python default argument (0 points), and a contiguous-subarray implementation with a missing function (0.5 points). This gives 1.5/3, or 50 points.
+
 ## 3. Step 1 — context optimization
 
 The default context was reduced from 256K to 32K on the 8 GB VRAM machine.
@@ -70,6 +79,8 @@ The default context was reduced from 256K to 32K on the 8 GB VRAM machine.
 | Context | 256K | 32K |
 | Magnitude estimated decode speed | 11 tok/s | 15 tok/s |
 | Estimated increase | — | about 36% |
+
+Magnitude's estimated memory display also decreased from 12GB to 11.1GB; this was not measured usage.
 
 The 36% is calculated from the estimates displayed by the app, not measured decode throughput. The official Qwen card suggests reducing context if memory runs out, but recommends at least 128K for complex tasks. The 32K setting is a hardware-constrained choice for these short coding questions.
 
@@ -124,54 +135,113 @@ To reduce familiarity with the original questions, both agents received six new 
 
 At one point per correct answer and half a point per partial answer, the local agent scored 5.5/6 (about 91.7%, rounded to 92). It implemented and calculated the minimum-coin task successfully, but its explanation of the principle was inaccurate, resulting in partial credit. Its completion time was 7.6 times as long. This is a score on six new tasks, not a general 92% coding accuracy figure.
 
-## 7. Additional tuning — speed and reliable replies (retest pending)
+## 7. Speed tuning — completion became slower
 
-The execution record identified three more areas for improvement. Combined post-change results are not yet available.
+After the 92-point run, the instructions changed reasoning effort from High to Off, grouped independent Python checks where possible, retried only failed portions, shortened explanations and required reply confirmation in Orca.
 
-### Python executable path
+| Item | High run | Off and speed tuning run |
+| --- | --- | --- |
+| Total completion time | 190 s | About 440 s |
+| Input constraints | Mostly respected | Some omitted |
+| Function implementation | Complete | Some omitted |
+| Reply to main bot | Missing reply observed | Delivered |
 
-On Windows, the default `python` command sometimes invoked a Microsoft Store alias and failed. The instructions were changed to use the absolute path to a working Python 3.12.14 interpreter. The following PowerShell example uses a placeholder rather than revealing the actual personal path. Substitute your installation path.
+The experiment record mentions incorrect Python paths, date/time and variable-scope errors, duplicate executions and nested shell calls. Several settings changed together, and tool execution and retries may contribute to the elapsed time. Off itself cannot be isolated as the cause of the slowdown. No numerical score was recorded for this round. Reasoning effort was restored to High.
+
+## 8. A dedicated Python environment and Orca replies
+
+Windows's default `python` alias pointed to the Microsoft Store; another executable was blocked by system application control. A dedicated virtual environment was created in the bot's working folder using a working Python 3.12.14 interpreter. Do not bypass the blocking policy.
+
+~~~text
+Local LLM bot/
+├── SOUL.md
+├── MEMORY.md
+└── .venv/
+    ├── Scripts/python.exe
+    └── Lib/
+~~~
+
+This PowerShell reproduction example omits personal paths. Specify the working installed interpreter and run it from the bot's working folder.
 
 ~~~powershell
 $python = "C:\path\to\python.exe"
-& $python -I -B -X utf8 -c "print(sum([1, 2, 3]))"
+& $python -m venv --without-pip .venv
+& .\.venv\Scripts\python.exe -I -B -X utf8 -c "print(6*7)"
 ~~~
 
-- `-I`: isolated mode reduces interference from Python environment variables and user package paths.
-- `-B`: prevents writing bytecode cache files when importing source modules.
-- `-X utf8`: enables UTF-8 mode.
-- `-c`: executes code supplied as an argument.
+The recorded output was `42`. Invoke the virtual environment's interpreter directly without activation. `--without-pip` skips pip installation; `-I` reduces the influence of environment variables and user package paths; `-B` suppresses bytecode file creation; `-X utf8` enables UTF-8 mode; `-c` executes supplied code. Neither a virtual environment nor isolated mode is a security sandbox. Restrict file, network and execution permissions separately.
 
-This is a simple reproduction example, not an original benchmark problem. `-I` is not a security sandbox. Restrict the agent's execution permissions, network access and working-directory access separately, and execute only trusted tests.
+The SOUL.md instructions also required checking the request and reply information, reporting both success and failure to the requester, confirming delivery and avoiding duplicate replies. The record used an `orca orchestration reply` command, and two tests delivered replies. The current official documentation did not confirm its exact arguments; consult the installed version's help. Two successes do not establish reliability.
 
-### Reduce unnecessary reasoning and executions
+## 9. Retesting the same six questions — from 92 to 42
 
-Change High to Off and batch independent Python checks where possible. Correct and rerun only failed tasks, minimizing repeated explanation. Verify how the backend actually applies Off in the model settings and request. Accuracy could fall even if time improves; the effect remains untested.
+After restoring High and adding the virtual environment, the same six questions were tested again. Python path recognition, real code execution, correction and rerun, and delivery to the main bot all succeeded. Total completion took about 438 seconds. But original input constraints were not preserved.
 
-### Confirm Orca replies
+| Question | Observed issue | Score |
+| --- | --- | ---: |
+| Bus travel time | Replaced with list comprehension versus map | 0 |
+| Lambda error | Request solved | 1 |
+| Iterator | Used a different example instead of [0, 2, 0, 3] | 0 |
+| Binary search | Used a different array and search target | 0.5 |
+| Interval merging | Used different intervals | 0.5 |
+| Minimum coins | Partial answer | 0.5 |
+| Total | 2.5/6 | 42 points |
 
-Sometimes the local bot generated an answer but exited without delivering it to the main bot. The instructions were changed to issue the Orca reply command explicitly and verify delivery success. Orca's official orchestration documentation explains inter-agent messaging and task coordination. The exact experimental command is not in the published record, so consult the installed version's help when reproducing it.
+The unrounded score was about 41.7%. Some implementations were correct, but the model reported verification complete after running its own substituted inputs. Score tool execution, input fidelity, task acceptance and successful delivery separately.
 
-Recording task IDs, answers to score, execution results, failures and reply status would help distinguish response generation from delivery. Use a retry limit instead of retrying delivery indefinitely.
+### Example: fix inputs outside the model
 
-## 8. Overall record and interpretation
+For counting contiguous subarrays summing to k, a verification program can fix test inputs and a reference implementation as below. This is a reproduction example based on the experiment, not its original complete log.
 
-| Stage | Local LLM | Developer bot | Local response time |
-| --- | ---: | ---: | ---: |
-| Baseline | 50 | 100 | — |
-| Context optimization | 50 | 100 | 91 s |
-| High reasoning | 50 | 100 | 128 s |
-| Execute Python | 83 | 100 | 175 s |
-| New questions | 92 | 100 | 190 s |
-| Speed and reliability tuning | Pending | — | — |
+~~~python
+def count_subarrays(nums, k):
+    prefix = count = 0
+    seen = {0: 1}
+    for x in nums:
+        prefix += x
+        count += seen.get(prefix - k, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
 
-Most changes used the same hardware and model. However, question composition changed, and reasoning controls, tool use and prompts changed together at some stages. The differences should not be treated as rigorous causal effects. In a follow-up, separate repeated questions from new questions, fix model version, context, generation limits and scoring, and repeat measurements. Separate load time, time to first token, generation time, Python verification time and reply time to identify the actual bottleneck.
+def brute_force(nums, k):
+    return sum(
+        sum(nums[i:j]) == k
+        for i in range(len(nums))
+        for j in range(i + 1, len(nums) + 1)
+    )
 
-## 9. Conclusion
+tests = [
+    ([1, -1, 0, 1], 0), ([0, 0, 0, 0], 0),
+    ([1, 2, 3], 3), ([], 0), ([5], 5),
+]
+for nums, k in tests:
+    assert count_subarrays(nums, k) == brute_force(nums, k)
+~~~
 
-This record demonstrates the possibility of solving small coding tasks with an RTX 2070 SUPER 8 GB. The most notable improvement came not from training weights or buying a new GPU but from adding execution and verification procedures. This is **inference-environment optimization and agent behavior tuning**, not model fine-tuning.
+A separate local run of this pure Python example passed all five checks. No model inference or GPU speed measurement was repeated. In an actual agent, have the model submit only the function while a verifier controls the original tests and independent expected results. Passing five examples does not prove correctness for every input.
 
-The local bot approached the developer bot's score on the new questions, but latency and reliable delivery remain challenges. Let ordinary code perform exact calculations, and verify implementations, explanations and tool outputs separately. The next goal is to see whether Off, batched checks and reply confirmation reduce completion time without sacrificing accuracy.
+## 10. Overall record and next steps
+
+| Round | Settings | Local LLM | Total local time |
+| --- | --- | ---: | ---: |
+| 1 | Baseline | 50 | — |
+| 2 | 32K context and instructions | 50 | 91 s |
+| 3 | High reasoning | 50 | 128 s |
+| 4 | Python execution and verification | 83 | 175 s |
+| 5 | New questions | 92 | 190 s |
+| 6 | Off and speed tuning | Missing constraints (not scored) | About 440 s |
+| 7 | Dedicated virtual environment and High restored | 42 | About 438 s |
+
+Question counts and execution conditions partly differed, and timings may include loading, tool execution, retries and delivery. This is a personal-PC experiment, not a formal model benchmark. The current setup retains Qwen3.6 UD-Q2_K_XL, 32K, High, dedicated Python, UTF-8, brute-force comparison and reply confirmation instructions. Input fidelity and speed remain unresolved; this is not a proven optimum.
+
+Next, repeat tests with fixed conditions:
+
+- Manage questions, original inputs and expected results outside the model; have a verifier compare them directly.
+- Assign one question per ticket to prevent mixing inputs from different tasks.
+- Compare 2-bit, 3/4-bit or smaller higher-precision models with fixed questions, scoring and recorded versions.
+- Record first-token latency, generation tok/s, loading, Python execution, tool calls, retries, delivery time, GPU and RAM usage separately.
+
+The key result was not the peak of 92 but the subsequent fall to 42. Inference-environment and agent tuning, rather than weight fine-tuning, demonstrated coding-assistance potential. Practical use still requires repeatable accuracy, failure-rate measurement and input integrity. An agent that can execute code is not necessarily one that fulfills the actual request.
 
 ## References
 
@@ -185,3 +255,4 @@ The local bot approached the developer bot's score on the new questions, but lat
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
 - [Google · Antigravity documentation](https://antigravity.google/docs/overview/)
 - [Python Software Foundation · Python 3.12 command line and environment](https://docs.python.org/3.12/using/cmdline.html)
+- [Python Software Foundation · venv — Creation of virtual environments](https://docs.python.org/3.12/library/venv.html)
