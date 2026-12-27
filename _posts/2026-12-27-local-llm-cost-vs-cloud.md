@@ -2,6 +2,7 @@
 title: "로컬 LLM은 정말 경제적일까? — 상용 AI와 성능·비용·활용 가치 비교"
 description: "RTX 2070 SUPER의 실험을 돌아보고 저가 API 요금, 전기료, 장비 비용, 검증 시간을 계산해 로컬 LLM과 상용 AI의 분업 기준을 설계한다."
 date: 2026-12-27 18:02:16 +0900
+last_modified_at: 2026-12-27 19:33:00 +0900
 topic: ai
 series: local-llm-lab
 series_order: 4
@@ -126,7 +127,59 @@ Orca / 작업 관리자
 
 Magnitude의 공식 OpenCode 연동과 Orca의 오케스트레이션 문서가 연결 방법을 설명하지만, 이 정책·검증기는 별도로 구현해야 한다. 도구를 연동했다고 작업 분배와 보안이 자동으로 보장되지는 않는다.
 
-## 7. 그래서 GPU를 사야 할까?
+## 7. RTX Spark 같은 128GB AI 전용 PC를 사면 달라질까?
+
+NVIDIA RTX Spark는 ARM 기반 Windows 11 데스크톱 플랫폼이다. ASUS ProArt GR1X는 그 플랫폼을 사용하는 소형 PC로 64GB와 128GB 구성이 공개됐다. 기존 RTX 2070 SUPER의 8GB VRAM과 32GB 시스템 RAM이 분리된 환경과 달리 CPU와 GPU가 통합 메모리 풀을 공유한다.
+
+| 항목 | ASUS ProArt GR1X / RTX Spark N1X |
+| --- | --- |
+| CPU / GPU | 20코어 Grace CPU / 6,144 CUDA 코어 Blackwell RTX GPU |
+| 통합 메모리 | 최대 128GB LPDDR5X, 대역폭 300GB/s |
+| AI 연산 | 최대 1 PFLOP FP4 (이론적 최대 성능) |
+| 칩 TDP | 140W (시스템 실측 소비 전력이 아님) |
+| 크기 / 무게 | 150 × 150 × 51mm / 1.48kg |
+| 네트워크 / OS | 10GbE / Windows 11 |
+
+출처는 NVIDIA와 ASUS의 제품 사양이다. DGX Spark도 Grace Blackwell 계열이지만 공식 128GB DGX Spark 사양의 대역폭은 273GB/s이고 DGX OS를 사용한다. 두 플랫폼의 테스트를 그대로 서로 대입하지 않는다.
+
+128GB에서는 120B 모델의 4비트 가중치만 이상적으로 약 60GB가 되어 8GB VRAM PC보다 훨씬 큰 모델을 올릴 가능성이 있다. 실제 파일과 KV 캐시, 런타임 버퍼, OS 메모리는 추가된다. 대용량 메모리와 FP4 최대 연산 성능은 생성 속도나 정확도의 보장이 아니다. Dense 모델은 각 토큰에 많은 가중치를 읽는 반면 MoE는 일부 전문가를 활성화하므로 메모리 이동과 계산량을 줄일 수 있지만, 전문가 선택·캐시·런타임에 따라 실제 결과가 달라진다.
+
+**제조사 공개 평가(직접 실험 아님):** NVIDIA의 2026년 10월 16일 기술 글은 Intel Core Ultra X9 388H(Panther Lake 12Xe)를 1배로 놓고 AA-AgentPerf-local(Qwen3.8-27B)에서 RTX Spark의 코딩 에이전트 성능을 4.6배로 제시했다. 이는 지정된 벤치마크에서 제조사가 발표한 상대 지표이지, 내 RTX 2070 SUPER 또는 상용 API와 비교한 실측이 아니다. 실제 사용한 Qwen3.6의 92점·42점 기록과 같은 표로 합산하지 않는다. RTX Spark로 직접 측정한 토큰 속도, 이미지 생성 시간, 게임 호환성, 에이전트 정확도는 이 글에 없다.
+
+### 메모리가 커져도 에이전트는 별도 시스템이다
+
+NVIDIA는 RTX Spark용 Hermes Agent·ComfyUI 연동 안내를 공개했다. Microsoft UI Automation은 접근성을 위한 UI 요소의 구조적 접근을 제공하므로 자동화 도구가 지원하는 앱의 버튼·입력 상태를 읽고 조작할 수 있다. 가상의 도서관에서는 장서 태그 확인과 이미지 작업을 분리해 큐로 실행할 수 있다. NVFP4를 지원하는 이미지 모델은 가중치 용량을 줄일 수 있으나 호환되는 소프트웨어가 필요하다.
+
+Windows on Arm의 Prism은 사용자 모드 x86/x64 앱을 에뮬레이션하지만 커널 드라이버까지 변환하지는 않는다. 구매 전 사용하는 모델 엔진, Python 패키지, GPU 라이브러리, 주변기기 및 게임의 Arm64 지원과 보안 정책을 확인한다. 로컬 실행도 파일 접근이나 외부 통신, 도구 실행 권한을 별도로 통제해야 한다. 하드웨어에 모델을 올릴 수 있다고 기존 에이전트가 자동으로 동작하는 것은 아니다.
+
+### 캐시까지 포함한 월 비용 비교
+
+에이전트의 반복 호출에 앞선 대화와 도구 결과를 다시 포함하면 누적 입력 토큰이 커질 수 있다. 무조건 기하급수적으로 증가하는 것은 아니며 요약, 검색, 문맥 제한으로 조절할 수 있다. 로컬도 KV 캐시가 메모리를 사용한다. 클라우드의 프롬프트 캐싱은 별도 요금 정책이며, 캐시 적중과 생성·만료 비용을 구분한다.
+
+2026년 12월 27일 Anthropic 공식 요금표에서 Claude Sonnet 5.5/5.6의 100만 토큰당 일반 입력 $2, 캐시 적중 $0.10, 출력 $10, 5분 캐시 생성 $2.50을 확인했다. 아래는 실제 청구가 아닌 가정이다.
+
+| 가정 | 계산 |
+| --- | ---: |
+| 하루 입력 2,000만, 캐시 적중 90% | 2M × $2 + 18M × $0.10 = $5.80 |
+| 하루 출력 50만 | 0.5M × $10 = $5.00 |
+| 월 22일 API | $10.80 × 22 = $237.60 |
+| 로컬 평균 전력 140W, 24시간 × 30일 | 100.8 kWh |
+| 전력 단가 $0.17/kWh | $17.136/월 |
+| 월 순절감액 | $220.464 |
+| 구매가 가정 $4,399 | 약 20.0개월 |
+| 구매가 가정 $7,499 | 약 34.0개월 |
+
+두 구매가는 비교용 입력값이며 해당 ASUS SKU의 공식 판매가로 확인하지 못했다. 환율 1,333.29원/달러 역시 사용자가 제시한 환산 기준으로 둔다. 실제 환율·제품 가격·세금·전기요금 누진·대기 전력·캐시 쓰기·수리비·재작업·남는 API 호출은 직접 확인해야 한다. 기본값은 캐시 생성 요금을 0으로, 장비 외 월 비용도 0으로 가정한다. 평균 전력은 콘센트에서 측정해야 한다.
+
+### 직접 바꿔 보는 손익분기점 계산기
+
+API 종류, 토큰량, 캐시 적중률, 전기료, 사용일수 등을 조절하면 두 구매가의 누적 비용과 회수 기간을 비교한다. 수치는 동일한 작업 품질·처리량과 일정한 비용을 가정한다. 월 API 비용에서 로컬 월 운영비를 뺀 값이 0 이하라면 유한한 회수 기간이 없다. 60개월 그래프 밖에서 회수될 수도 있다.
+
+{% include spark-tco.html %}
+
+저가 API인 GPT-6 Luna의 Standard Short 단가(입력 $0.10, 적중 $0.01, 출력 $0.50)를 같은 토큰 시나리오에 적용하면 월 $13.86이므로, 위 전기료 $17.14보다 낮다. 이 경우 장비 구매가를 회수할 수 없다. 이는 두 모델의 품질이 같다는 보장이 아니며, 동일 요구사항에 대한 통과율과 실제 호출량을 확인해야 한다.
+
+## 8. 그래서 GPU를 사야 할까?
 
 내 현재 결론은 RTX 2070 SUPER와 기존 장비를 활용해 낮은 비용으로 실험을 더 해 보는 것이다. 상용 AI 구독과 저가 API로 충분히 해결하는 작업이라면 굳이 전용 GPU를 살 이유는 약하다. 반면 반복 처리량이 높거나 오프라인 요구가 분명하고, 검증된 품질과 실제 처리량으로 비용을 비교할 수 있다면 증설을 다시 판단할 수 있다.
 
@@ -139,3 +192,11 @@ Magnitude의 공식 OpenCode 연동과 Orca의 오케스트레이션 문서가 �
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
+- [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)
+- [ASUS · ProArt GR1X Tech Specs](https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/techspec/)
+- [NVIDIA · DGX Spark Specifications](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
+- [NVIDIA · Code, Test, and Deploy on One Machine with NVIDIA RTX Spark (2026-10-16)](https://developer.nvidia.com/blog/code-test-and-deploy-on-one-machine-with-nvidia-rtx-spark/)
+- [NVIDIA · Create with an AI Agent](https://build.nvidia.com/rtx-spark/agents-for-creators/local-creative-models)
+- [Microsoft · How emulation works on Arm](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation)
+- [Microsoft · UI Automation Overview](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview)
+- [Anthropic · Prompt caching (Pricing)](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)

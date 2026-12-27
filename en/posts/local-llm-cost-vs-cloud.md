@@ -7,6 +7,7 @@ permalink: /en/posts/local-llm-cost-vs-cloud/
 title: "Is a local LLM really economical? — Performance, cost and value versus cloud AI"
 description: "Revisit the RTX 2070 SUPER experiment, calculate API, electricity, hardware and verification costs, and design a hybrid workflow."
 date: 2026-12-27 18:02:16 +0900
+last_modified_at: 2026-12-27 19:33:00 +0900
 topic: ai
 series: local-llm-lab
 series_order: 4
@@ -131,7 +132,59 @@ Keep book IDs and allowed tags outside the model. The local model generates tag 
 
 Magnitude's official OpenCode integration and Orca's orchestration documentation describe how to connect agents. The policy and verifier still require separate implementation. Connecting tools does not automatically guarantee work allocation or security.
 
-## 7. Should I buy a GPU?
+## 7. What changes if I buy a 128 GB AI PC like RTX Spark?
+
+NVIDIA RTX Spark is an Arm-based Windows 11 desktop platform. ASUS ProArt GR1X is a compact PC available in announced 64 GB and 128 GB configurations. Unlike the separate 8 GB VRAM and 32 GB system RAM in the earlier RTX 2070 SUPER experiment, its CPU and GPU share a unified memory pool.
+
+| Item | ASUS ProArt GR1X / RTX Spark N1X |
+| --- | --- |
+| CPU / GPU | 20-core Grace CPU / Blackwell RTX GPU with 6,144 CUDA cores |
+| Unified memory | Up to 128 GB LPDDR5X, 300 GB/s bandwidth |
+| AI compute | Up to 1 PFLOP FP4 (theoretical peak) |
+| Chip TDP | 140 W (not measured system consumption) |
+| Size / weight | 150 × 150 × 51 mm / 1.48 kg |
+| Network / OS | 10GbE / Windows 11 |
+
+These are NVIDIA and ASUS product specifications. DGX Spark also belongs to the Grace Blackwell family, but the official 128 GB DGX Spark specifications list 273 GB/s and DGX OS. Do not interchange test results between platforms.
+
+A 120B model's four-bit weights alone ideally occupy about 60 GB, so 128 GB can accommodate substantially larger models than an 8 GB VRAM PC. Actual files, KV cache, runtime buffers and OS memory add overhead. Memory capacity and peak FP4 compute do not guarantee speed or accuracy. Dense models read many weights per token; MoE architectures activate selected experts, potentially reducing memory traffic and computation, but routing, caching and runtime affect results.
+
+**Manufacturer-reported evaluation (not my experiment):** NVIDIA's October 16, 2026 technical article reports 4.6 times coding-agent performance in AA-AgentPerf-local (Qwen3.8-27B), normalized against Intel Core Ultra X9 388H (Panther Lake 12Xe). This is the manufacturer's relative metric for that workload, not a measured comparison with my RTX 2070 SUPER or a cloud API. It must not be combined with my Qwen3.6 scores of 92 and 42. This article contains no personally measured RTX Spark token speed, image generation time, game compatibility or agent accuracy.
+
+### Extra memory does not replace agent design
+
+NVIDIA provides RTX Spark guides for Hermes Agent and ComfyUI. Microsoft's UI Automation exposes structured accessibility information; automation tools can read and operate supported controls. In a fictional library, catalog tagging and image creation can run as separate queue jobs. Image models supporting NVFP4 can reduce weight size but require compatible software.
+
+Windows on Arm's Prism emulates user-mode x86/x64 applications, not kernel drivers. Check Arm64 support for the runtime, Python dependencies, GPU libraries, peripherals and games, and applicable security policies before purchasing. Local execution still requires control over file access, network transfers and tool permissions. Loading a model does not automatically make an existing agent work.
+
+### Monthly cost with cache hits included
+
+An agent may repeatedly include prior conversation and tool output, increasing cumulative input tokens. Growth is not necessarily exponential; summaries, retrieval and context limits can control it. A local KV cache consumes memory too. Cloud prompt caching has a separate pricing policy: distinguish hits, writes and expiration.
+
+Anthropic's official price table checked on December 27, 2026 lists Claude Sonnet 5.5/5.6 at $2 for ordinary input, $0.10 for cache hits, $10 for output and $2.50 for five-minute cache writes per million tokens. The following is a hypothetical calculation, not an actual bill.
+
+| Assumption | Calculation |
+| --- | ---: |
+| 20M daily input, 90% cache hits | 2M × $2 + 18M × $0.10 = $5.80 |
+| 0.5M daily output | 0.5M × $10 = $5.00 |
+| API, 22 days per month | $10.80 × 22 = $237.60 |
+| Local average 140 W, 24 hours × 30 days | 100.8 kWh |
+| Electricity $0.17/kWh | $17.136/month |
+| Monthly net savings | $220.464 |
+| Hypothetical purchase $4,399 | About 20.0 months |
+| Hypothetical purchase $7,499 | About 34.0 months |
+
+The two prices are scenario inputs, not verified official ASUS SKU prices. KRW 1,333.29 per USD is the supplied conversion assumption. Verify actual exchange rates, device price, tax, tiered electricity rates, idle power, cache writes, repairs, rework and remaining API calls. Defaults assume zero cache-write charges and zero other monthly costs. Measure average power at the outlet.
+
+### Interactive break-even calculator
+
+Adjust API type, tokens, cache hit rate, electricity and working days to compare cumulative costs and payback for both purchase prices. The model assumes equivalent quality and throughput and constant costs. If API cost minus local monthly operating cost is zero or negative, there is no finite payback. Payback can occur beyond the 60-month chart.
+
+{% include spark-tco.html %}
+
+Applying the lower-cost GPT-6 Luna Standard Short rates ($0.10 input, $0.01 cache hits and $0.50 output) to the same token scenario yields $13.86/month, below the example electricity bill of $17.14. The hardware would not pay for itself in that scenario. This does not establish equivalent model quality; measure pass rates and billed usage on the same tasks.
+
+## 8. Should I buy a GPU?
 
 My current conclusion is to continue inexpensive experiments on the RTX 2070 SUPER and existing hardware. If a subscription and low-cost APIs already solve the task, the case for buying a dedicated GPU is weak. If repetitive volume is high or offline requirements are clear, and validated quality and measured throughput support the cost comparison, reconsider additional hardware.
 
@@ -144,3 +197,11 @@ I want to track cost, failure rate, accepted results and active waiting time rat
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
+- [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)
+- [ASUS · ProArt GR1X Tech Specs](https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/techspec/)
+- [NVIDIA · DGX Spark Specifications](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
+- [NVIDIA · Code, Test, and Deploy on One Machine with NVIDIA RTX Spark (2026-10-16)](https://developer.nvidia.com/blog/code-test-and-deploy-on-one-machine-with-nvidia-rtx-spark/)
+- [NVIDIA · Create with an AI Agent](https://build.nvidia.com/rtx-spark/agents-for-creators/local-creative-models)
+- [Microsoft · How emulation works on Arm](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation)
+- [Microsoft · UI Automation Overview](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview)
+- [Anthropic · Prompt caching (Pricing)](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)

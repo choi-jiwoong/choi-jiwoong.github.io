@@ -7,6 +7,7 @@ permalink: /ja/posts/local-llm-cost-vs-cloud/
 title: "ローカル LLM は本当に経済的か？ — クラウド AI との性能・費用・活用価値の比較"
 description: "RTX 2070 SUPER の実験を振り返り、低価格 API、電気代、機器費用、検証時間からローカルとクラウド AI の分担を考える。"
 date: 2026-12-27 18:02:16 +0900
+last_modified_at: 2026-12-27 19:33:00 +0900
 topic: ai
 series: local-llm-lab
 series_order: 4
@@ -131,7 +132,59 @@ Orca / 作業管理
 
 Magnitude の公式 OpenCode 連携文書と Orca のオーケストレーション文書は接続方法を説明しているが、ポリシーと検証器は別途実装が必要だ。ツール接続だけで作業分配やセキュリティは保証されない。
 
-## 7. では GPU を買うべきか
+## 7. RTX Spark のような128GB AI PC を購入するとどう変わるか
+
+NVIDIA RTX Spark は Arm ベースの Windows 11 デスクトップ基盤だ。ASUS ProArt GR1X は64GBと128GBの構成が公開された小型 PC である。以前の RTX 2070 SUPER の8GB VRAM と32GB システム RAM が分かれた環境と異なり、CPU と GPU が統合メモリを共有する。
+
+| 項目 | ASUS ProArt GR1X / RTX Spark N1X |
+| --- | --- |
+| CPU / GPU | 20コア Grace CPU / 6,144 CUDA コアの Blackwell RTX GPU |
+| 統合メモリ | 最大128GB LPDDR5X、帯域300GB/s |
+| AI 演算 | 最大1 PFLOP FP4（理論上のピーク） |
+| チップ TDP | 140W（システム実測消費電力ではない） |
+| サイズ / 重量 | 150 × 150 × 51mm / 1.48kg |
+| ネットワーク / OS | 10GbE / Windows 11 |
+
+NVIDIA と ASUS の製品仕様に基づく。DGX Spark も Grace Blackwell 系だが、公式の128GB DGX Spark 仕様は273GB/sで DGX OS を採用する。両基盤のテスト結果は代用しない。
+
+120B モデルの4ビット重みは理想的に約60GBであり、128GB なら8GB VRAM PC より大規模なモデルをロードできる可能性がある。実ファイル、KV キャッシュ、ランタイムバッファ、OS のメモリは別途必要だ。容量や FP4 のピーク性能は速度・精度を保証しない。Dense は各トークンで多くの重みを読み、MoE は一部のエキスパートを活性化してメモリ転送や計算量を抑え得るが、ルーティング、キャッシュ、ランタイムが結果に影響する。
+
+**メーカー公開評価（自身の実験ではない）：** NVIDIA の2026年10月16日の技術記事は Intel Core Ultra X9 388H（Panther Lake 12Xe）を1倍とした AA-AgentPerf-local（Qwen3.8-27B）で RTX Spark のコーディングエージェント性能を4.6倍と報告した。これは指定ベンチマークのメーカー相対指標であり、私の RTX 2070 SUPER やクラウド API との実測比較ではない。Qwen3.6 の92点・42点と同じ表に合算しない。本記事に RTX Spark の自己実測トークン速度、画像生成時間、ゲーム互換性、エージェント精度はない。
+
+### メモリが増えてもエージェント設計は別の課題
+
+NVIDIA は RTX Spark 向け Hermes Agent・ComfyUI の連携ガイドを公開している。Microsoft UI Automation はアクセシビリティ向けの構造化 UI 情報を提供するため、自動化ツールは対応コントロールを読み取り操作できる。架空の図書館では書籍タグ付けと画像制作を別々のキューにできる。NVFP4 に対応する画像モデルは重み容量を減らせるが、互換ソフトウェアが必要だ。
+
+Windows on Arm の Prism はユーザーモードの x86/x64 アプリをエミュレートするが、カーネルドライバーは変換しない。購入前にランタイム、Python 依存関係、GPU ライブラリ、周辺機器、ゲームの Arm64 対応とセキュリティポリシーを確認する。ローカルでもファイルアクセス、外部通信、ツール権限は個別に管理する。モデルがロードできれば既存エージェントが自動的に動くわけではない。
+
+### キャッシュを含む月間費用
+
+エージェントは過去の会話やツール出力を再送するため累積入力トークンが増え得る。必ず指数的に増えるわけではなく、要約・検索・文脈制限で調整できる。ローカルの KV キャッシュもメモリを使う。クラウドのプロンプトキャッシュは別の料金体系であり、ヒットと作成・期限切れを区別する。
+
+2026年12月27日の Anthropic 公式料金表では Claude Sonnet 5.5/5.6 の100万トークン当たり通常入力 $2、キャッシュヒット $0.10、出力 $10、5分キャッシュ作成 $2.50 を確認した。次は実際の請求ではなく仮定だ。
+
+| 仮定 | 計算 |
+| --- | ---: |
+| 1日入力2,000万、キャッシュヒット90% | 2M × $2 + 18M × $0.10 = $5.80 |
+| 1日出力50万 | 0.5M × $10 = $5.00 |
+| 月22日の API | $10.80 × 22 = $237.60 |
+| 平均140W、24時間 × 30日 | 100.8 kWh |
+| 電力単価 $0.17/kWh | $17.136/月 |
+| 月間純節約額 | $220.464 |
+| 仮定購入額 $4,399 | 約20.0か月 |
+| 仮定購入額 $7,499 | 約34.0か月 |
+
+二つの金額は比較用の仮定で、ASUS SKU の公式販売価格としては確認できていない。1ドル = 1,333.29ウォンも提供された換算基準とする。実際の為替、機器価格、税、累進電気代、待機電力、キャッシュ作成、修理、やり直し、残る API 呼び出しを確認する。初期値はキャッシュ作成費とその他月額費用を0と仮定する。平均電力はコンセントで測定する必要がある。
+
+### インタラクティブ損益分岐計算機
+
+API の種類、トークン量、キャッシュヒット率、電気代、稼働日数を調整し、二つの購入額の累積費用と回収期間を比較できる。作業品質と処理量が同等で費用が一定という仮定だ。月間 API 費用からローカル月額運用費を引いた値が0以下なら有限の回収期間はない。回収が60か月のグラフ外になる場合もある。
+
+{% include spark-tco.html %}
+
+同じトークン条件で低価格 GPT-6 Luna Standard Short（入力 $0.10、ヒット $0.01、出力 $0.50）を適用すると月 $13.86 で、例の電気代 $17.14 を下回る。この場合は購入額を回収できない。同等品質を保証する比較ではないため、同じ要求に対する合格率と実際の課金量を確認する。
+
+## 8. では GPU を買うべきか
 
 現時点の私の結論は RTX 2070 SUPER と既存機器を活用し、低コストで実験を続けることだ。商用 AI の契約と低価格 API で十分なら専用 GPU を買う理由は弱い。一方、反復処理量が多い、オフライン要件が明確である、検証済み品質と実測処理量で費用比較できるなら増設を改めて判断できる。
 
@@ -144,3 +197,11 @@ Magnitude の公式 OpenCode 連携文書と Orca のオーケストレーショ
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
+- [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)
+- [ASUS · ProArt GR1X Tech Specs](https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/techspec/)
+- [NVIDIA · DGX Spark Specifications](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
+- [NVIDIA · Code, Test, and Deploy on One Machine with NVIDIA RTX Spark (2026-10-16)](https://developer.nvidia.com/blog/code-test-and-deploy-on-one-machine-with-nvidia-rtx-spark/)
+- [NVIDIA · Create with an AI Agent](https://build.nvidia.com/rtx-spark/agents-for-creators/local-creative-models)
+- [Microsoft · How emulation works on Arm](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation)
+- [Microsoft · UI Automation Overview](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview)
+- [Anthropic · Prompt caching (Pricing)](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
