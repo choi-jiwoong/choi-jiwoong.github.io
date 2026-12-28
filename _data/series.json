@@ -53,5 +53,10 @@
     "id": "local-llm-lab",
     "title": "로컬 LLM 구축과 에이전트 튜닝",
     "description": "Magnitude와 로컬 추론 도구, 모델·하드웨어 선택, 실제 코딩 에이전트 실험과 검증을 이어 읽습니다."
+  },
+  {
+    "id": "aws-security-operations",
+    "title": "AWS 클라우드 보안 — 탐지부터 운영까지",
+    "description": "CloudTrail·GuardDuty에서 DB 감사, 접근 분석, 오탐, WAF, 알림 통합과 운영 검증까지."
   }
 ]
