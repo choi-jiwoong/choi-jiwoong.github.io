@@ -298,6 +298,8 @@ Qwen4 2-bit achieved six fully correct final answers out of six (100 points). It
 | **Command errors** | **24** | **3** | **2** |
 | **Automatic replies** | **6/6** | **6/6** | **6/6** |
 
+Adding the six displayed per-question times gives 20m 17s, one second above the reported total of 20m 16s. The summary retains the reported total of 20m 16s.
+
 Qwen4 2-bit finished 3m 43s sooner than Qwen3.6 2-bit, a 15.5% reduction in total time, while command errors fell from 24 to 2 (about 91.7% fewer). However, iterator analysis alone took 498 seconds. It had the shortest overall total, but was not consistently faster on every task. Huihui 3-bit tied Qwen3.6 2-bit at 92 points and had only three command errors, but took longer overall.
 
 ### Overall model comparison and memory footprint
