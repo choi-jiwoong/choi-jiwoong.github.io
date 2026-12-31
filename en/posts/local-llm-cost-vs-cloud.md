@@ -7,7 +7,7 @@ permalink: /en/posts/local-llm-cost-vs-cloud/
 title: "Is a local LLM really economical? — Performance, cost and value versus cloud AI"
 description: "Revisit the RTX 2070 SUPER experiment, calculate API, electricity, hardware and verification costs, and design a hybrid workflow."
 date: 2026-12-27 18:02:16 +0900
-last_modified_at: 2026-12-27 19:33:00 +0900
+last_modified_at: 2026-12-31
 topic: ai
 series: local-llm-lab
 series_order: 4
@@ -33,6 +33,23 @@ That changed the question. Running a local LLM is not the same as running it eco
 The local bot ran a 2-bit-family Qwen3.6-35B-A3B model through Magnitude and OpenCode. The comparator was an Antigravity developer bot. They scored 5.5/6 and 6/6 on the new questions, but local completion took 7.6 times as long. Later, execution and delivery succeeded while the bot substituted original inputs.
 
 These figures come from the author's personal-PC experiment. The exact Antigravity model, version and cost were not established. No new model calls or reruns were performed for this article. We cannot conclude that every inexpensive API is more accurate than the local model, or that 92% is its general accuracy.
+
+### December 31 update: account for waiting time
+
+In the [additional part 3 experiment](/en/posts/local-llm-rtx2070-qwen36-tuning/), both bots were asked to use the same input files and Python environment on the 8 GB VRAM, 32 GB RAM setup, using one fresh chat per question for six questions.
+
+| Metric | Local Qwen3.6 | Antigravity developer bot |
+| --- | ---: | ---: |
+| Score | 5.5/6 (91.7%) | 6/6 (100%) |
+| Sum of individual response times | 23m 59s | 1m 29s |
+| Mean response time | About 4m | About 15s |
+| Automatic replies | 6/6 | 6/6 |
+
+The developer-bot notes report 1m 30s in total, one second more than the sum of individual times. Using the sums, the response-time difference across six tasks was roughly 22m 30s. There were also 24 recorded local command failures. Execution methods differ from earlier rounds, so scores alone cannot establish why results improved; log coverage also differs between bots.
+
+That difference is not necessarily human waiting time. With background tasks, I can do something else; when the next step depends on the answer, latency can become a real bottleneck. For example, if I waited through the entire difference in sequential work and *assumed* a time value of KRW 20,000 per hour, 22.5 minutes would be worth KRW 7,500. This is an illustrative calculation, not a measured fee or labor cost.
+
+No separate API charge was reported for local inference, but electricity and maintenance still matter. The developer bot's exact model, subscription and API costs, and actual power consumption during the test were not established, so these data do not determine a break-even point. Rather than buying a new GPU immediately, I have reason to route less time-sensitive tickets locally and use the developer bot for work that needs rapid feedback.
 
 ## 2. How inexpensive are low-cost APIs?
 

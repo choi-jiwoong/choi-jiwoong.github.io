@@ -7,7 +7,7 @@ permalink: /en/posts/local-llm-rtx2070-qwen36-tuning/
 title: "Tuning a local LLM on an RTX 2070 SUPER — Qwen3.6 experiments"
 description: "A practical record of context, reasoning effort and Python execution tuning on an 8 GB VRAM PC using Magnitude, OpenCode and Orca."
 date: 2026-12-27 16:52:00 +0900
-last_modified_at: 2026-12-27 17:06:44 +0900
+last_modified_at: 2026-12-31
 topic: ai
 series: local-llm-lab
 series_order: 3
@@ -231,8 +231,9 @@ A separate local run of this pure Python example passed all five checks. No mode
 | 5 | New questions | 92 | 190 s |
 | 6 | Off and speed tuning | Missing constraints (not scored) | About 440 s |
 | 7 | Dedicated virtual environment and High restored | 42 | About 438 s |
+| 8 | Fresh chat per question; same inputs and Python environment requested | 92 | 23m 59s |
 
-Question counts and execution conditions partly differed, and timings may include loading, tool execution, retries and delivery. This is a personal-PC experiment, not a formal model benchmark. The current setup retains Qwen3.6 UD-Q2_K_XL, 32K, High, dedicated Python, UTF-8, brute-force comparison and reply confirmation instructions. Input fidelity and speed remain unresolved; this is not a proven optimum.
+Question counts and execution conditions partly differed, and timings may include loading, tool execution, retries and delivery. This is a personal-PC experiment, not a formal model benchmark. Round 7 retained Qwen3.6 UD-Q2_K_XL, 32K, High, dedicated Python, UTF-8, brute-force comparison and reply confirmation instructions. Input fidelity and speed remain unresolved; this is not a proven optimum.
 
 Next, repeat tests with fixed conditions:
 
@@ -241,7 +242,42 @@ Next, repeat tests with fixed conditions:
 - Compare 2-bit, 3/4-bit or smaller higher-precision models with fixed questions, scoring and recorded versions.
 - Record first-token latency, generation tok/s, loading, Python execution, tool calls, retries, delivery time, GPU and RAM usage separately.
 
-The key result was not the peak of 92 but the subsequent fall to 42. Inference-environment and agent tuning, rather than weight fine-tuning, demonstrated coding-assistance potential. Practical use still requires repeatable accuracy, failure-rate measurement and input integrity. An agent that can execute code is not necessarily one that fulfills the actual request.
+The overall record shows a score of 92, a subsequent fall to 42, and a return to 92 with separate chats (section 11). Repeat results and completion times matter more than a single score. Inference-environment and agent tuning, rather than weight fine-tuning, demonstrated coding-assistance potential. Practical use still requires repeatable accuracy, failure-rate measurement and input integrity. An agent that can execute code is not necessarily one that fulfills the actual request.
+
+## 11. December 31 update — one question per fresh chat
+
+On the same Windows PC (Ryzen 5 5600, RTX 2070 SUPER 8 GB, 32 GB RAM), I compared the 2-bit Qwen3.6-35B-A3B with the Antigravity developer bot again. Both bots were asked to use identical input files and the Python environment, with a fresh chat for each question. This is a separate round from the earlier 92-point/190-second and 42-point/438-second runs. Without the original logs, I could not independently establish that every runtime setting was identical.
+
+| Task | Qwen3.6 | Developer bot |
+| --- | ---: | ---: |
+| Bus timetable calculation | Correct · 3m 40s | Correct · 17s |
+| Lambda debugging | Correct · 4m 34s | Correct · 13s |
+| Iterator analysis | Correct · 2m 40s | Correct · 15s |
+| Binary search implementation | Correct · 2m 52s | Correct · 15s |
+| Interval merging | Partial · 2m 38s | Correct · 14s |
+| Minimum coin algorithm | Correct · 7m 35s | Correct · 15s |
+| Total (sum of individual times) | 23m 59s | 1m 29s |
+| Score | 5.5/6 (91.7%, about 92 points) | 6/6 (100 points) |
+| Mean response time | About 240s | About 15s |
+| Automatic replies | 6/6 | 6/6 |
+| Recorded command failures | 24 | No errors observed |
+
+The interval-merging answer gave correct results and time complexity but omitted the requested function, earning half a point. A fully correct answer earns one point. The original developer-bot notes show 1m 30s in total; the table uses the sum of the individual times (89 seconds). Times are based on chat activity, not the model's token generation rate. They represent end-to-end agent responses, and sums do not represent parallel elapsed time.
+
+**The score returned to 92, but mean response time differed by about 16×.** All replies arrived, yet 24 command failures were recorded across Python, shell and reply operations. Log coverage differs between the bots, so their failure rates cannot be directly compared. Retry durations were not measured separately.
+
+### Other models tested on the same PC
+
+| Model or agent | Score | Recorded total time | Conditions |
+| --- | ---: | ---: | --- |
+| Antigravity developer bot | 100 | About 1m 30s | This six-question round |
+| Qwen3.6 35B 2-bit | 92 | 23m 59s | This six-question round |
+| Gemma 4 12B 3-bit | 75 | 10m 3s | Direct API calls |
+| Nemotron 30B 4-bit | 58 | About 3h 36m | Interruptions and reply failures included |
+
+Gemma and Nemotron had different execution methods and completion conditions; this is not a ranking or a controlled model comparison. At the time of the update, the installation notes list Qwen at 13.5 GB (running) and Gemma 4 12B 4-bit at 6.89 GB (installed). Their combined approximately 20.4 GB is file size, not runtime memory use. The 3-bit Gemma that scored 75 was removed; the installed 4-bit version previously failed to run due to insufficient VRAM and cannot inherit that score. Nemotron and Llama 70B were also removed, but old Llama connection settings remain in OpenCode and Orca for cleanup.
+
+On this PC I would keep Qwen as the main local coding-assistance candidate and use the developer bot for urgent fixes and final review. This test did not establish document-processing quality or suitability for sensitive data. No additional API charge was reported for local inference; that does not make the overall system free or every tool offline. Next I would record input fidelity, time per failed command, retry counts and completion verification. [Part 4](/en/posts/local-llm-cost-vs-cloud/) discusses the cost implications.
 
 ## References
 
