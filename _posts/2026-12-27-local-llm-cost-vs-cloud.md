@@ -1,6 +1,6 @@
 ---
 title: "로컬 LLM은 정말 경제적일까? — 상용 AI와 성능·비용·활용 가치 비교"
-description: "RTX 2070 SUPER의 실험을 돌아보고 저가 API 요금, 전기료, 장비 비용, 검증 시간을 계산해 로컬 LLM과 상용 AI의 분업 기준을 설계한다."
+description: "RTX 2070 SUPER에서 Qwen3.6과 Qwen4를 비교하고 API 요금, 전기료, 장비 비용, 검증 시간을 계산해 로컬·클라우드 AI의 분업 기준을 설계한다."
 date: 2026-12-27 18:02:16 +0900
 last_modified_at: 2026-12-31
 topic: ai
@@ -14,7 +14,7 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 
 그러고 나니 질문이 바뀌었다. 로컬 LLM을 실행할 수 있다는 것과, 실행하는 것이 경제적이라는 것은 다르지 않을까? 특히 저렴한 상용 API가 있는 상황에서 GPU까지 새로 사야 할 이유가 있을까?
 
-**내 결론은 기존 PC로 실험을 계속하되, 코딩 생산성만을 위해 장비를 새로 사기 전에 상용 API와 작업 단위 비용을 비교하는 것이다.** 로컬 추론의 가치는 가격만으로 결정되지 않는다.
+**내 결론은 기존 PC에서 로컬 실험을 계속하고, 코딩 생산성만을 위해 새 장비를 사기 전에 상용 API와 작업 단위 비용을 비교하는 것이다.** 최신 로컬 시험에서는 Qwen4 2bit가 100점을 기록했지만 메모리 부담도 커졌다. 로컬 추론의 가치는 점수나 가격 하나만으로 결정되지 않는다.
 
 ## 1. 먼저 3편의 실험을 다시 읽는다
 
@@ -24,6 +24,8 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 | 전체 완료 시간 | 190초 | 25초 |
 | 후속 동일 6문항 재시험 | 42점 | 미측정 |
 | 후속 전체 완료 시간 | 약 438초 | 미측정 |
+
+이 표는 Qwen4 시험 전의 초기 기록이다. 12월 31일의 후속 로컬 3종 비교는 아래에서 별도로 다룬다.
 
 로컬 봇은 Magnitude와 OpenCode로 Qwen3.6-35B-A3B의 2비트 계열 모델을 실행했다. 비교 대상은 Antigravity 개발자 봇이었다. 신규 문제에서 5.5/6점과 6/6점을 얻었으나 로컬의 완료 시간은 7.6배 길었다. 나중에는 실행과 회신은 성공했지만 원래 입력을 임의로 바꾸는 실패까지 있었다.
 
@@ -45,6 +47,22 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 이 차이가 전부 사람의 대기 시간은 아니다. 백그라운드에서 완료되면 되는 작업이라면 기다리는 동안 다른 일을 할 수 있지만, 다음 단계가 답변에 의존하면 지연이 실제 병목이 된다. 예를 들어 순차 작업에서 이 차이를 모두 대기한다고 가정하고 시간 가치를 시간당 2만원으로 *가정*하면, 22.5분은 7,500원에 해당한다. 이는 요금 또는 실제 인건비 측정값이 아니라 판단을 돕는 예시다.
 
 내 장비에서 로컬 추론에 별도 API 요금이 없었다고 해서 전기료·유지 비용까지 없지는 않다. 개발자 봇의 구체적인 모델, 구독료와 API 비용, 이 시험의 실제 전력은 확인되지 않았으므로 이 값으로 손익분기점을 확정하지 않는다. 당장 새 GPU를 구매하기보다 시간이 덜 중요한 티켓을 로컬로 보내고, 빠른 피드백이 필요한 작업을 개발자 봇에 맡기는 분업부터 시도할 이유가 생겼다.
+
+### 12월 31일 후속 시험 — Qwen4가 로컬 기준을 바꾸다
+
+이후 같은 PC에서 Qwen4 35B-A3B 2bit(Unsloth UD-Q2_K_XL)를 추가로 검증했다. 32K 컨텍스트, High, 동일 benchmark-inputs.json, 문제별 새 채팅이라는 조건으로 로컬 모델 세 종을 비교했다.
+
+| 로컬 모델 | 점수 | 총 소요 시간 | 명령 오류 | 메모리 기록 |
+| --- | ---: | ---: | ---: | ---: |
+| **Qwen4 35B-A3B 2bit** | **100점 (6/6)** | **20분 16초** | **2회** | **28.6GB 분산 사용** |
+| Huihui Qwen3.6 3bit | 92점 (5.5/6) | 25분 33초 | 3회 | 18.1GB |
+| Qwen3.6 35B-A3B 2bit | 92점 (5.5/6) | 23분 59초 | 24회 | 13.5GB |
+
+Qwen4는 이 로컬 3종 중 유일하게 6문항 모두 완전 정답을 냈고, 총 시간도 가장 짧았다. Qwen3.6 2bit보다 3분 43초, 약 15.5% 짧았으며 명령 오류는 약 91.7% 감소했다. 다만 3번 이터레이터 문제에 498초가 걸려 문제별 속도 편차가 컸다. Huihui 3bit는 Qwen3.6 2bit와 같은 92점이지만 명령 오류가 3회로 적었다.
+
+Qwen4의 대가는 메모리다. 실험 기록상 GPU 6.5GB, RAM 10.2GB, SSD 11.6GB에 분산해 총 28.6GB를 사용했다. 세부 수치 합계는 28.3GB로 0.3GB 차이가 있어 참고치로 취급한다. Qwen3.6 2bit의 13.5GB보다 약 2.1배 크다. Qwen4 Unlock 4bit는 2문항만 진행한 부분 시험이므로 점수와 순위에서 제외했다.
+
+따라서 로컬 모델 중 코딩·추론·도구 실행의 우선 추천은 Qwen4 2bit로 바뀌지만, 메모리 여유와 가벼운 상시 실행을 우선하면 Qwen3.6 2bit가 여전히 합리적이다. Antigravity 100점은 별도 클라우드 시험이므로 로컬 3종과 같은 조건의 순위로 합치지 않는다. 이 결과는 모델의 경제성을 완전히 계산한 것이 아니라, 동일 PC에서의 완료 시간·명령 오류·메모리 부담을 추가로 비교한 것이다.
 
 ## 2. 저렴한 API는 얼마나 저렴한가?
 
@@ -198,7 +216,7 @@ API 종류, 토큰량, 캐시 적중률, 전기료, 사용일수 등을 조절�
 
 ## 8. 그래서 GPU를 사야 할까?
 
-내 현재 결론은 RTX 2070 SUPER와 기존 장비를 활용해 낮은 비용으로 실험을 더 해 보는 것이다. 상용 AI 구독과 저가 API로 충분히 해결하는 작업이라면 굳이 전용 GPU를 살 이유는 약하다. 반면 반복 처리량이 높거나 오프라인 요구가 분명하고, 검증된 품질과 실제 처리량으로 비용을 비교할 수 있다면 증설을 다시 판단할 수 있다.
+내 현재 결론은 RTX 2070 SUPER와 기존 장비를 활용해 실험을 계속하는 것이다. 로컬 코딩 모델 중 품질과 도구 실행을 우선하면 Qwen4 2bit가 가장 좋은 결과를 냈지만, 28.6GB 수준의 분산 메모리 부담이 있다. 가벼운 실행에는 Qwen3.6 2bit를 유지하고, 빠른 피드백이 필요한 작업은 클라우드 개발자 봇에 맡기는 혼합 방식이 현실적이다. 상용 AI 구독과 저가 API로 충분히 해결하는 작업이라면 굳이 전용 GPU를 살 이유는 약하다. 반복 처리량이 높거나 오프라인 요구가 분명하고, 검증된 품질과 실제 처리량으로 비용을 비교할 수 있다면 증설을 다시 판단할 수 있다.
 
 최고 점수 하나가 아니라 비용, 실패율, 검증된 결과 수, 사람이 기다리는 시간을 함께 보겠다. **로컬 LLM은 상용 AI를 모두 대체하기 위해 쓰는 것이 아니라, 어떤 작업을 내 컴퓨터에 맡기는 것이 합리적인지 알아보기 위해 쓰는 도구다.**
 
@@ -207,6 +225,8 @@ API 종류, 토큰량, 캐시 적중률, 전기료, 사용일수 등을 조절�
 - [OpenAI · API Pricing](https://developers.openai.com/api/docs/pricing)
 - [Google · Gemini Developer API pricing](https://aistudio.google.com/docs/pricing)
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
+- [Qwen · Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Unsloth · Qwen4-35B-A3B-GGUF (UD-Q2_K_XL)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q2_K_XL)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
 - [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)

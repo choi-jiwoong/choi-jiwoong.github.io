@@ -4,15 +4,15 @@ locale: en
 lang: en-US
 original_url: /posts/local-llm-rtx2070-qwen36-tuning/
 permalink: /en/posts/local-llm-rtx2070-qwen36-tuning/
-title: "Tuning a local LLM on an RTX 2070 SUPER — Qwen3.6 experiments"
-description: "A practical record of context, reasoning effort and Python execution tuning on an 8 GB VRAM PC using Magnitude, OpenCode and Orca."
+title: "Tuning local LLMs on an RTX 2070 SUPER — Qwen3.6 and Qwen4 experiments"
+description: "A practical comparison of Qwen3.6 and Qwen4 quantizations on an RTX 2070 SUPER 8 GB and 32 GB RAM PC, covering six-question accuracy, runtime, command errors and memory use."
 date: 2026-12-27 16:52:00 +0900
 last_modified_at: 2026-12-31
 topic: ai
 series: local-llm-lab
 series_order: 3
 categories: [AI]
-tags: [Qwen3.6, Magnitude, Orca, OpenCode, Local LLM, Python, RTX 2070 SUPER]
+tags: [Qwen3.6, Qwen4, Magnitude, Orca, OpenCode, Local LLM, Python, RTX 2070 SUPER]
 ---
 
 [Part 1](/en/posts/local-llm-magnitude-mac/) explored how Magnitude works around memory limitations, and [part 2](/en/posts/local-llm-qwen4-muse-glimmer/) compared models and runtime choices. This time the experiment uses a real Windows PC and changes the coding agent's workflow rather than replacing the already installed Qwen3.6 with Qwen4.
@@ -266,7 +266,7 @@ The interval-merging answer gave correct results and time complexity but omitted
 
 **The score returned to 92, but mean response time differed by about 16×.** All replies arrived, yet 24 command failures were recorded across Python, shell and reply operations. Log coverage differs between the bots, so their failure rates cannot be directly compared. Retry durations were not measured separately.
 
-### Other models tested on the same PC
+### Other models tested on the same PC before Qwen4
 
 | Model or agent | Score | Recorded total time | Conditions |
 | --- | ---: | ---: | --- |
@@ -277,11 +277,62 @@ The interval-merging answer gave correct results and time complexity but omitted
 
 Gemma and Nemotron had different execution methods and completion conditions; this is not a ranking or a controlled model comparison. At the time of the update, the installation notes list Qwen at 13.5 GB (running) and Gemma 4 12B 4-bit at 6.89 GB (installed). Their combined approximately 20.4 GB is file size, not runtime memory use. The 3-bit Gemma that scored 75 was removed; the installed 4-bit version previously failed to run due to insufficient VRAM and cannot inherit that score. Nemotron and Llama 70B were also removed, but old Llama connection settings remain in OpenCode and Orca for cleanup.
 
-On this PC I would keep Qwen as the main local coding-assistance candidate and use the developer bot for urgent fixes and final review. This test did not establish document-processing quality or suitability for sensitive data. No additional API charge was reported for local inference; that does not make the overall system free or every tool offline. Next I would record input fidelity, time per failed command, retry counts and completion verification. [Part 4](/en/posts/local-llm-cost-vs-cloud/) discusses the cost implications.
+Based on this six-question round, Qwen4 2-bit becomes the first local choice for coding, reasoning and tool use. Its memory footprint is about 2.1 times that of Qwen3.6 2-bit, however, so Qwen3.6 remains a sensible alternative for lighter always-on work. I would still use the developer bot for urgent fixes, rapid feedback and final review. This test did not establish document-processing quality or suitability for sensitive data. No additional API charge was reported for local inference; that does not make the overall system free or every tool offline. Next I would test reproducibility across multiple rounds and record time per failed command, retry counts and completion verification. [Part 4](/en/posts/local-llm-cost-vs-cloud/) discusses the cost implications.
+
+## 12. December 31 final local comparison — Qwen4 2-bit scores 100
+
+I ran an additional test of the base Qwen4 35B-A3B 2-bit model (Unsloth UD-Q2_K_XL) on the same Windows PC: Ryzen 5 5600, RTX 2070 SUPER 8 GB and 32 GB RAM. All three local models used a 32K context, High reasoning effort, the same benchmark-inputs.json file and one fresh chat per question, run sequentially. “Base” here means the standard Qwen4 model rather than an Unlock variant.
+
+Qwen4 2-bit achieved six fully correct final answers out of six (100 points). It supplied complete executable functions, inputs and outputs, reasoning and counterexamples. One command error was recorded on each of questions 5 and 6, but all six final answers passed.
+
+| Question | Qwen3.6 2-bit | Huihui Qwen3.6 3-bit | Qwen4 2-bit |
+| --- | ---: | ---: | ---: |
+| 1. Bus operating-time calculation | Correct · 220s | Correct · 212s | **Correct · 86s** |
+| 2. Lambda debugging | Correct · 274s | Correct · 185s | **Correct · 131s** |
+| 3. Iterator analysis | **Correct · 160s** | Correct · 225s | Correct · 498s |
+| 4. Binary search implementation | Correct · 172s | Correct · 217s | **Correct · 101s** |
+| 5. Interval merging | Partial · 158s | Correct · 262s | Correct · 199s (1 command error) |
+| 6. Minimum-coin algorithm | Correct · 455s | Partial · 432s | Correct · 202s (1 command error) |
+| **Total** | **23m 59s** | **25m 33s** | **20m 16s** |
+| **Score** | **92 (5.5/6)** | **92 (5.5/6)** | **100 (6/6)** |
+| **Command errors** | **24** | **3** | **2** |
+| **Automatic replies** | **6/6** | **6/6** | **6/6** |
+
+Qwen4 2-bit finished 3m 43s sooner than Qwen3.6 2-bit, a 15.5% reduction in total time, while command errors fell from 24 to 2 (about 91.7% fewer). However, iterator analysis alone took 498 seconds. It had the shortest overall total, but was not consistently faster on every task. Huihui 3-bit tied Qwen3.6 2-bit at 92 points and had only three command errors, but took longer overall.
+
+### Overall model comparison and memory footprint
+
+| Model | Type | Score / status | Total time | Command errors | Size or memory notes |
+| --- | --- | ---: | ---: | ---: | --- |
+| Antigravity developer bot | Cloud baseline | 100 | Different conditions | Not measured | Cloud |
+| **Qwen4 35B-A3B 2-bit (Unsloth UD-Q2_K_XL)** | **Base local** | **100 (6/6)** | **20m 16s** | **2** | **28.6 GB distributed use** |
+| Huihui Qwen3.6 3-bit (Unlock Q3_K) | Unlock local | 92 (5.5/6) | 25m 33s | 3 | 18.1 GB |
+| Qwen3.6 35B-A3B 2-bit (Unsloth UD-Q2_K_XL) | Base local | 92 (5.5/6) | 23m 59s | 24 | 13.5 GB |
+| Qwen4 Unlock 4-bit (SC117 UD-IQ4_XS) | Unlock local | Partial · stopped after 2/6 | Question 1: 103s | 0 on question 1 | 32.9 GB |
+| Nemotron 30B 4-bit | Local | 58 · earlier test | Different conditions | Not measured | Earlier test |
+| Gemma 4 12B 4-bit (UD-Q4_K_XL) | Local | Failed to run | — | — | 6.89 GB file |
+| Meta Llama 70B | Local | Not measurable | — | — | Could not run on this PC |
+
+The Qwen4 4-bit Unlock test covered only questions 1 and 2 before the model was removed. Question 1 took 103 seconds with no command errors, but there is no six-question score or total time, so it is excluded from the ranking. Antigravity is a cloud baseline from a separate setup, not a directly comparable local model. Nemotron and Gemma also had different execution or completion conditions and remain reference results only.
+
+The Qwen4 2-bit experiment reported distributed use of 6.5 GB GPU memory, 10.2 GB system RAM and 11.6 GB SSD, with a reported total of 28.6 GB. Those components add up to 28.3 GB, leaving a 0.3 GB discrepancy in the reported figures. This is the observed split across GPU, RAM and SSD during execution—not VRAM use or the size of a single model file. The Unsloth repository lists the UD-Q2_K_XL folder at 27.7 GB. File size and runtime memory footprint should not be conflated.
+
+### Practical recommendations and the current default
+
+| Workload | Recommended model | Why |
+| --- | --- | --- |
+| Best local all-rounder for coding, reasoning and tool use | **Qwen4 2-bit** | 6/6 correct, shortest local total time, two command errors |
+| Lower memory use and lighter always-on tasks | **Qwen3.6 2-bit** | 13.5 GB, much smaller footprint than Qwen4 |
+| When an Unlock variant is preferred | **Huihui Qwen3.6 3-bit** | 92 points and three command errors |
+| Urgent fixes, fast feedback and final review | **Antigravity developer bot** | Cloud baseline measured under separate conditions |
+
+Based on this round, Qwen4 2-bit becomes the first local recommendation for coding. But its memory footprint is about 2.1 times that of Qwen3.6 2-bit, so replacing the lighter model for every task is not automatically the right choice. The local LLM bot's default was restored to Qwen3.6 2-bit as requested; this benchmark did not automatically change that setting. These results come from one six-question round on one PC and do not establish long-term reproducibility or performance on larger real-world projects.
 
 ## References
 
 - [Qwen · Qwen3.6-35B-A3B model card](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
+- [Qwen · Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Unsloth · Qwen4-35B-A3B-GGUF (UD-Q2_K_XL)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q2_K_XL)
 - [Unsloth · Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
 - [Magnitude · Inference engine](https://magnitude.dev/)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)

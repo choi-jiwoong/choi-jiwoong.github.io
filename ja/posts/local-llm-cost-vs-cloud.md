@@ -5,7 +5,7 @@ lang: ja-JP
 original_url: /posts/local-llm-cost-vs-cloud/
 permalink: /ja/posts/local-llm-cost-vs-cloud/
 title: "ローカル LLM は本当に経済的か？ — クラウド AI との性能・費用・活用価値の比較"
-description: "RTX 2070 SUPER の実験を振り返り、低価格 API、電気代、機器費用、検証時間からローカルとクラウド AI の分担を考える。"
+description: "RTX 2070 SUPER で Qwen3.6 と Qwen4 を比較し、API、電気代、機器費用、検証時間からローカルとクラウド AI の分担を考える。"
 date: 2026-12-27 18:02:16 +0900
 last_modified_at: 2026-12-31
 topic: ai
@@ -19,7 +19,7 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 
 そこで疑問が変わった。ローカル LLM を実行できることと、経済的に実行できることは別ではないか。低価格な商用 API がある中で、GPU を新たに購入する理由はあるだろうか。
 
-**私の結論は、既存 PC で実験を続け、コーディング生産性だけを目的に装置を買う前にクラウド API と作業単位の費用を比較することだ。** ローカル推論の価値は価格だけでは決まらない。
+**私の結論は、既存 PC で実験を続け、コーディング生産性だけを目的に装置を買う前にクラウド API と作業単位の費用を比較することだ。** 最新のローカル試験では Qwen4 2bit が満点を記録した一方、メモリ負荷も大きくなった。ローカル推論の価値は得点や価格だけでは決まらない。
 
 ## 1. 第3回の実験を読み直す
 
@@ -29,6 +29,8 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 | 全作業時間 | 190秒 | 25秒 |
 | 後続の同じ6問の再試験 | 42点 | 未測定 |
 | 後続の全作業時間 | 約438秒 | 未測定 |
+
+この表は Qwen4 試験前の初期記録である。12月31日のローカル3モデル比較は以下で別途扱う。
 
 ローカルボットは Magnitude と OpenCode により Qwen3.6-35B-A3B の2ビット系モデルを実行した。比較対象は Antigravity 開発者ボットだった。新規問題では5.5/6点と6/6点を得たが、ローカルの完了時間は7.6倍だった。後の試験では実行と返信に成功しても元の入力を勝手に置換する問題が起きた。
 
@@ -50,6 +52,22 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 この差のすべてが人の待ち時間になるとは限らない。バックグラウンドで完了すればよい作業なら別のことを進められるが、次の工程が回答に依存する場合は遅延が実際のボトルネックになる。例えば逐次作業で差のすべてを待つとし、時間の価値を1時間当たり20,000韓国ウォンと仮定すると、22.5分は7,500ウォンに相当する。これは判断用の試算であり、実際の料金や人件費の測定値ではない。
 
 ローカル推論に別途 API 料金がなかったとしても、電気代や維持費がなくなるわけではない。開発者ボットの具体的なモデル、契約料金・API 費用、今回の実際の電力消費は確認できておらず、この結果だけでは損益分岐点を確定できない。すぐに GPU を買うよりも、時間に余裕のあるチケットはローカル、迅速なフィードバックが必要な作業は開発者ボットへ割り当てる分担を試す理由ができた。
+
+### 12月31日の追加試験 — Qwen4 がローカル基準を更新
+
+その後、同じ PC で Qwen4 35B-A3B 2bit（Unsloth UD-Q2_K_XL）を追加試験した。3つのローカルモデルはコンテキスト32K、推論強度 High、同じ benchmark-inputs.json、問題ごとに新しいチャットという条件で比較した。
+
+| ローカルモデル | 得点 | 合計時間 | コマンドエラー | メモリ記録 |
+| --- | ---: | ---: | ---: | ---: |
+| **Qwen4 35B-A3B 2bit** | **100点（6/6）** | **20分16秒** | **2回** | **28.6GB 分散使用** |
+| Huihui Qwen3.6 3bit | 92点（5.5/6） | 25分33秒 | 3回 | 18.1GB |
+| Qwen3.6 35B-A3B 2bit | 92点（5.5/6） | 23分59秒 | 24回 | 13.5GB |
+
+このローカル3モデルのうち、Qwen4 だけが6問すべて完全正解し、合計時間も最短だった。Qwen3.6 2bit より3分43秒、約15.5%短く、コマンドエラーは約91.7%減少した。ただしイテレーター分析には498秒かかり、問題による速度差は大きかった。Huihui 3bit は Qwen3.6 2bit と同じ92点で、コマンドエラーは3回にとどまった。
+
+トレードオフはメモリ負荷だ。実験では GPU 6.5GB、RAM 10.2GB、SSD 11.6GB に分散して使用し、合計28.6GBと報告された。内訳の合計は28.3GBのため、0.3GBの差がある概算値として扱う。Qwen3.6 2bit の記録13.5GBと比べて約2.1倍だ。Qwen4 Unlock 4bit は2問だけの部分試験のため、得点や順位から除外した。
+
+したがって、ローカルでのコーディング・推論・ツール実行には Qwen4 2bit を第一候補とする。一方、メモリ負荷を抑えた常時実行を優先するなら Qwen3.6 2bit も合理的だ。Antigravity の100点は別のクラウド試験であり、同条件のローカル順位には含めない。この結果は完了時間、コマンドエラー、メモリ負荷を追加比較したもので、経済的価値の全体を計算したものではない。
 
 ## 2. 低価格 API はどれほど安いか
 
@@ -203,7 +221,7 @@ API の種類、トークン量、キャッシュヒット率、電気代、稼�
 
 ## 8. では GPU を買うべきか
 
-現時点の私の結論は RTX 2070 SUPER と既存機器を活用し、低コストで実験を続けることだ。商用 AI の契約と低価格 API で十分なら専用 GPU を買う理由は弱い。一方、反復処理量が多い、オフライン要件が明確である、検証済み品質と実測処理量で費用比較できるなら増設を改めて判断できる。
+現時点の私の結論は RTX 2070 SUPER と既存機器を活用して実験を続けることだ。ローカルのコーディングモデルでは Qwen4 2bit が正確さとツール実行で最も良い結果を出したが、約28.6GBの分散メモリ負荷がある。軽い作業には Qwen3.6 2bit を残し、迅速なフィードバックが必要な作業はクラウド開発者ボットに任せる混合運用が現実的だ。商用 AI の契約と低価格 API で十分なら専用 GPU を買う理由は弱い。反復処理量が多い、オフライン要件が明確である、検証済み品質と実測処理量で費用比較できるなら増設を改めて判断できる。
 
 最高得点だけではなく費用、失敗率、検証済み結果数、人の待ち時間を合わせて見る。**ローカル LLM はすべてのクラウド AI を置き換えるためではなく、どの作業を自分のコンピューターに任せるのが合理的かを見極めるための道具だ。**
 
@@ -212,6 +230,8 @@ API の種類、トークン量、キャッシュヒット率、電気代、稼�
 - [OpenAI · API Pricing](https://developers.openai.com/api/docs/pricing)
 - [Google · Gemini Developer API pricing](https://aistudio.google.com/docs/pricing)
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
+- [Qwen · Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Unsloth · Qwen4-35B-A3B-GGUF（UD-Q2_K_XL）](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q2_K_XL)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
 - [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)

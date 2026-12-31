@@ -5,7 +5,7 @@ lang: en-US
 original_url: /posts/local-llm-cost-vs-cloud/
 permalink: /en/posts/local-llm-cost-vs-cloud/
 title: "Is a local LLM really economical? — Performance, cost and value versus cloud AI"
-description: "Revisit the RTX 2070 SUPER experiment, calculate API, electricity, hardware and verification costs, and design a hybrid workflow."
+description: "Compare Qwen3.6 and Qwen4 on an RTX 2070 SUPER, then estimate API, electricity, hardware and verification costs for a local/cloud workflow."
 date: 2026-12-27 18:02:16 +0900
 last_modified_at: 2026-12-31
 topic: ai
@@ -19,7 +19,7 @@ tags: [Local LLM, Magnitude, Orca, API, Cost, Agent Evaluation]
 
 That changed the question. Running a local LLM is not the same as running it economically. With inexpensive commercial APIs available, is buying another GPU justified?
 
-**My conclusion is to keep experimenting on existing hardware and compare cost per task against cloud APIs before buying hardware solely for coding productivity.** The value of local inference is not just its price.
+**My conclusion is to keep experimenting on existing hardware and compare cost per task against cloud APIs before buying hardware solely for coding productivity.** The latest local test gave Qwen4 2-bit a perfect score, but its memory footprint is also substantially larger. The value of local inference is not determined by score or price alone.
 
 ## 1. Revisit the part 3 experiment
 
@@ -29,6 +29,8 @@ That changed the question. Running a local LLM is not the same as running it eco
 | Total completion time | 190 s | 25 s |
 | Later retest of the same six questions | 42 | Not measured |
 | Later total completion time | About 438 s | Not measured |
+
+These rows are from the earlier round before the Qwen4 test. The December 31 comparison of three local models appears separately below.
 
 The local bot ran a 2-bit-family Qwen3.6-35B-A3B model through Magnitude and OpenCode. The comparator was an Antigravity developer bot. They scored 5.5/6 and 6/6 on the new questions, but local completion took 7.6 times as long. Later, execution and delivery succeeded while the bot substituted original inputs.
 
@@ -50,6 +52,22 @@ The developer-bot notes report 1m 30s in total, one second more than the sum of 
 That difference is not necessarily human waiting time. With background tasks, I can do something else; when the next step depends on the answer, latency can become a real bottleneck. For example, if I waited through the entire difference in sequential work and *assumed* a time value of KRW 20,000 per hour, 22.5 minutes would be worth KRW 7,500. This is an illustrative calculation, not a measured fee or labor cost.
 
 No separate API charge was reported for local inference, but electricity and maintenance still matter. The developer bot's exact model, subscription and API costs, and actual power consumption during the test were not established, so these data do not determine a break-even point. Rather than buying a new GPU immediately, I have reason to route less time-sensitive tickets locally and use the developer bot for work that needs rapid feedback.
+
+### December 31 follow-up: Qwen4 changes the local baseline
+
+A later test added Qwen4 35B-A3B 2-bit (Unsloth UD-Q2_K_XL) on the same PC. The three local models used a 32K context, High reasoning effort, the same benchmark-inputs.json file and one fresh chat per question.
+
+| Local model | Score | Total time | Command errors | Memory record |
+| --- | ---: | ---: | ---: | ---: |
+| **Qwen4 35B-A3B 2-bit** | **100 (6/6)** | **20m 16s** | **2** | **28.6 GB distributed use** |
+| Huihui Qwen3.6 3-bit | 92 (5.5/6) | 25m 33s | 3 | 18.1 GB |
+| Qwen3.6 35B-A3B 2-bit | 92 (5.5/6) | 23m 59s | 24 | 13.5 GB |
+
+Qwen4 was the only one of these three local models to answer all six questions completely, and it also had the shortest total time. It finished 3m 43s, or about 15.5%, sooner than Qwen3.6 2-bit; command errors fell by about 91.7%. However, iterator analysis took 498 seconds, showing substantial variation by task. Huihui 3-bit tied Qwen3.6 2-bit at 92 points but recorded only three command errors.
+
+The trade-off is memory. The experiment reported 6.5 GB on the GPU, 10.2 GB in system RAM and 11.6 GB on SSD, with a reported total of 28.6 GB. The listed components add to 28.3 GB, so the 0.3 GB discrepancy should be treated as an approximate measurement. This is about 2.1 times the 13.5 GB recorded for Qwen3.6 2-bit. Qwen4 Unlock 4-bit was only a partial two-question test and is excluded from the score and ranking.
+
+Qwen4 2-bit therefore becomes the preferred local model for coding, reasoning and tool use, while Qwen3.6 2-bit remains sensible when lower memory use and lighter always-on operation matter more. The 100-point Antigravity result came from a separate cloud test and is not merged into this same-condition local ranking. These results add completion time, command errors and memory burden to the comparison; they do not by themselves calculate total economic value.
 
 ## 2. How inexpensive are low-cost APIs?
 
@@ -203,7 +221,7 @@ Applying the lower-cost GPT-6 Luna Standard Short rates ($0.10 input, $0.01 cach
 
 ## 8. Should I buy a GPU?
 
-My current conclusion is to continue inexpensive experiments on the RTX 2070 SUPER and existing hardware. If a subscription and low-cost APIs already solve the task, the case for buying a dedicated GPU is weak. If repetitive volume is high or offline requirements are clear, and validated quality and measured throughput support the cost comparison, reconsider additional hardware.
+My current conclusion is to keep experimenting with the RTX 2070 SUPER and existing hardware. Among the local coding models, Qwen4 2-bit gave the strongest accuracy and tool-use result, but it required about 28.6 GB of distributed memory. Qwen3.6 2-bit remains useful for lighter work, while a cloud developer bot is better suited to tasks that need rapid feedback. If a subscription and low-cost APIs already solve the task, the case for buying a dedicated GPU is weak. If repetitive volume is high or offline requirements are clear, and validated quality and measured throughput support the cost comparison, reconsider additional hardware.
 
 I want to track cost, failure rate, accepted results and active waiting time rather than just a peak score. **A local LLM is not a tool for replacing every cloud AI; it is a tool for discovering which tasks it makes sense to run on my own computer.**
 
@@ -212,6 +230,8 @@ I want to track cost, failure rate, accepted results and active waiting time rat
 - [OpenAI · API Pricing](https://developers.openai.com/api/docs/pricing)
 - [Google · Gemini Developer API pricing](https://aistudio.google.com/docs/pricing)
 - [Qwen · Qwen3.6-35B-A3B model card (Apache-2.0)](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
+- [Qwen · Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Unsloth · Qwen4-35B-A3B-GGUF (UD-Q2_K_XL)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q2_K_XL)
 - [Magnitude · OpenCode integration](https://docs.magnitude.dev/integrations/opencode)
 - [Orca · Orchestration](https://orca.dev/docs/cli/orchestration)
 - [NVIDIA · RTX Spark N1X Laptop & Desktop Specifications](https://www.nvidia.com/en-us/products/rtx-spark/specifications/)
